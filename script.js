@@ -1,0 +1,285 @@
+/* ============================================================
+   PORTFOLIO JAVASCRIPT — Sukant Rai
+   ============================================================ */
+
+"use strict";
+
+// ─── Typewriter ───────────────────────────────────────────────
+(function initTypewriter() {
+  const el   = document.getElementById("typewriter");
+  const words = ["Data Analyst", "Problem Solver", "Insight Creator", "Dashboard Builder"];
+  let wi = 0, ci = 0, deleting = false;
+
+  function type() {
+    const word = words[wi];
+    if (!deleting) {
+      el.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; setTimeout(type, 300); return; }
+    }
+    setTimeout(type, deleting ? 60 : 90);
+  }
+  type();
+})();
+
+// ─── Navbar scroll ────────────────────────────────────────────
+(function initNavbar() {
+  const nav = document.getElementById("navbar");
+  const links = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("section[id]");
+
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+
+    // Active link
+    let current = "";
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    links.forEach(l => {
+      l.classList.toggle("active", l.getAttribute("href") === "#" + current);
+    });
+  }, { passive: true });
+})();
+
+// ─── Hamburger menu ───────────────────────────────────────────
+(function initHamburger() {
+  const btn   = document.getElementById("hamburger");
+  const menu  = document.getElementById("navLinks");
+  btn.addEventListener("click", () => {
+    menu.classList.toggle("open");
+    btn.querySelectorAll("span").forEach((s, i) => {
+      if (menu.classList.contains("open")) {
+        if (i === 0) s.style.transform = "rotate(45deg) translate(5px,5px)";
+        if (i === 1) { s.style.opacity = "0"; s.style.transform = "scaleX(0)"; }
+        if (i === 2) s.style.transform = "rotate(-45deg) translate(5px,-5px)";
+      } else {
+        s.style.transform = ""; s.style.opacity = "";
+      }
+    });
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    menu.classList.remove("open");
+    btn.querySelectorAll("span").forEach(s => { s.style.transform = ""; s.style.opacity = ""; });
+  }));
+})();
+
+// ─── AOS (Animate on Scroll) ──────────────────────────────────
+(function initAOS() {
+  const els = document.querySelectorAll("[data-aos]");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const delay = parseInt(e.target.dataset.aosDelay || 0);
+        setTimeout(() => e.target.classList.add("aos-animate"), delay);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -60px 0px" });
+  els.forEach(el => io.observe(el));
+})();
+
+// ─── Skill bar animation ──────────────────────────────────────
+(function initSkillBars() {
+  const bars = document.querySelectorAll(".skill-bar");
+  bars.forEach(bar => { bar.style.width = "0%"; });
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const target = e.target.style.getPropertyValue("--progress");
+        e.target.style.width = target;
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  bars.forEach(bar => io.observe(bar));
+})();
+
+// ─── Back to Top ──────────────────────────────────────────────
+(function initBackToTop() {
+  const btn = document.getElementById("backToTop");
+  window.addEventListener("scroll", () => {
+    btn.classList.toggle("visible", window.scrollY > 400);
+  }, { passive: true });
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
+
+// ─── Contact Form ─────────────────────────────────────────────
+(function initContactForm() {
+  const form    = document.getElementById("contactForm");
+  const success = document.getElementById("formSuccess");
+  const submitBtn = document.getElementById("submitFormBtn");
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name    = document.getElementById("formName").value.trim();
+    const email   = document.getElementById("formEmail").value.trim();
+    const message = document.getElementById("formMessage").value.trim();
+    if (!name || !email || !message) return highlight(form);
+
+    submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"/></svg> Sent!`;
+    submitBtn.disabled = true;
+    success.classList.add("visible");
+    setTimeout(() => {
+      form.reset();
+      submitBtn.innerHTML = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg> Send Message`;
+      submitBtn.disabled = false;
+      success.classList.remove("visible");
+    }, 3500);
+  });
+
+  function highlight(el) {
+    el.classList.add("shake");
+    setTimeout(() => el.classList.remove("shake"), 500);
+  }
+})();
+
+// ─── Particle Canvas ──────────────────────────────────────────
+(function initParticles() {
+  const container = document.getElementById("particles");
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  container.appendChild(canvas);
+
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = container.offsetWidth;
+    H = canvas.height = container.offsetHeight;
+  }
+  window.addEventListener("resize", resize, { passive: true });
+  resize();
+
+  const COUNT = Math.min(60, Math.floor(W / 22));
+  for (let i = 0; i < COUNT; i++) particles.push(makeParticle());
+
+  function makeParticle() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.5 + 0.5,
+      a: Math.random() * 0.5 + 0.1,
+    };
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(59,130,246,${p.a})`;
+      ctx.fill();
+    });
+
+    // Lines between nearby particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(59,130,246,${0.12 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ─── Smooth scroll for all anchors ────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener("click", e => {
+    const target = document.querySelector(a.getAttribute("href"));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      window.scrollTo({ top: target.offsetTop - offset, behavior: "smooth" });
+    }
+  });
+});
+
+// ─── Shake CSS ────────────────────────────────────────────────
+const shakeStyle = document.createElement("style");
+shakeStyle.textContent = `
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)} 60%{transform:translateX(-6px)}
+    80%{transform:translateX(6px)}
+  }
+  .shake { animation: shake 0.5s ease; }
+`;
+document.head.appendChild(shakeStyle);
+
+// ─── Grayscale profile photo enforce ──────────────────────────
+// Converts the hero profile image to grayscale using Canvas API at load
+window.addEventListener("load", () => {
+  const img = document.getElementById("profilePhoto");
+  if (!img || !img.complete) return;
+  applyGrayscaleCanvas(img);
+});
+document.getElementById("profilePhoto").addEventListener("load", function() {
+  applyGrayscaleCanvas(this);
+});
+
+function applyGrayscaleCanvas(imgEl) {
+  // CSS grayscale is already applied via style.css; this is a fallback
+  imgEl.style.filter = "grayscale(100%) contrast(1.05) brightness(0.9)";
+}
+
+// ─── Floating badges parallax on scroll ───────────────────────
+window.addEventListener("scroll", () => {
+  const y = window.scrollY;
+  document.querySelectorAll(".floating-badge").forEach((b, i) => {
+    b.style.transform = `translateY(${Math.sin(y * 0.003 + i) * 6}px)`;
+  });
+}, { passive: true });
+
+// ─── Counter animation for hero stats ─────────────────────────
+(function initCounters() {
+  const counters = document.querySelectorAll(".stat-num");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el  = e.target;
+      const end = parseInt(el.textContent);
+      let  cur  = 0;
+      const step = () => {
+        cur++;
+        el.textContent = cur + "+";
+        if (cur < end) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      io.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => io.observe(c));
+})();
+
+// ─── Project card tilt effect ─────────────────────────────────
+document.querySelectorAll(".project-card, .cert-card").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width  - 0.5;
+    const y = (e.clientY - rect.top)  / rect.height - 0.5;
+    card.style.transform = `translateY(-6px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+  });
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "";
+  });
+});

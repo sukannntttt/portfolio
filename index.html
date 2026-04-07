@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sukant Rai | Aspiring Data Analyst Portfolio</title>
+  <meta name="description"
+    content="Sukant Rai – Aspiring Data Analyst. B.Tech student passionate about Excel, SQL, Python, and Power BI. Turning raw data into meaningful insights." />
+  <meta name="keywords" content="Sukant Rai, Data Analyst, Portfolio, Excel, SQL, Python, Power BI, Data Science" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">SR<span class="dot">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#certificates" class="nav-link">Certificates</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="home" class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-container">
+      <!-- Left: Profile Photo -->
+      <div class="hero-photo-wrap" data-aos="fade-right">
+        <div class="photo-ring">
+          <div class="photo-glow"></div>
+          <img src="profile.jpg" alt="Sukant Rai – Profile Photo" class="hero-photo" id="profilePhoto" />
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Open to Opportunities
+        </div>
+      </div>
+      <!-- Right: Text -->
+      <div class="hero-text" data-aos="fade-left">
+        <p class="hero-greeting">👋 Hello, I'm</p>
+        <h1 class="hero-name">Sukant <span class="accent">Rai</span></h1>
+        <div class="hero-title-wrap">
+          <span class="hero-title-prefix">Aspiring</span>
+          <span class="hero-title-main typewriter" id="typewriter"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+        <p class="hero-quote">"Turning raw data into meaningful insights"</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary" id="viewProjectsBtn">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 17V7m0 10l-4-4m4 4 4-4M15 7l4 4m-4-4-4 4" />
+            </svg>
+            View Projects
+          </a>
+          <a href="#contact" class="btn btn-secondary" id="contactBtn">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Contact Me
+          </a>
+          <a href="resume.pdf" class="btn btn-outline" id="downloadResumeBtn" download>
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Download Resume
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-num">4+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">7+</span>
+            <span class="stat-label">Certificates</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num">8+</span>
+            <span class="stat-label">Skills</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about" class="section about">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Who I Am</span>
+        <h2 class="section-title">About <span class="accent">Me</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-image-wrap" data-aos="fade-right">
+          <div class="about-img-card glass-card">
+            <img src="profile.jpg" alt="Sukant Rai" class="about-img grayscale" />
+            <div class="about-img-overlay">
+              <div class="overlay-info">
+                <span class="overlay-name">Sukant Rai</span>
+                <span class="overlay-role">Data Analyst Enthusiast</span>
+              </div>
+            </div>
+          </div>
+          <div class="floating-badge badge-1 glass-card">
+            <span class="badge-icon">📊</span>
+            <span>Data Analytics</span>
+          </div>
+          <div class="floating-badge badge-2 glass-card">
+            <span class="badge-icon">🐍</span>
+            <span>Python</span>
+          </div>
+        </div>
+        <div class="about-content" data-aos="fade-left">
+          <h3 class="about-subtitle">Passionate About <span class="accent">Data</span></h3>
+          <p class="about-text">
+            I am a B.Tech student passionate about Data Analytics. I am currently learning Excel, SQL, Python, and Power
+            BI. I enjoy analyzing data, creating dashboards, and finding insights that help in better decision-making. I
+            am looking for opportunities to grow as a Data Analyst.
+          </p>
+          <div class="about-details">
+            <div class="detail-item">
+              <span class="detail-icon">🎓</span>
+              <div>
+                <span class="detail-label">Education</span>
+                <span class="detail-value">B.Tech – IITM</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">📍</span>
+              <div>
+                <span class="detail-label">Status</span>
+                <span class="detail-value">Currently Pursuing</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">💼</span>
+              <div>
+                <span class="detail-label">Role</span>
+                <span class="detail-value">Aspiring Data Analyst</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🌐</span>
+              <div>
+                <span class="detail-label">Languages</span>
+                <span class="detail-value">Hindi, English</span>
+              </div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary mt-4">Let's Connect</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS SECTION ========== -->
+  <section id="skills" class="section skills">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">What I Know</span>
+        <h2 class="section-title">My <span class="accent">Skills</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="skill-icon-wrap" style="--icon-color: #1D6F42;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#1D6F42" opacity="0.15" />
+              <path d="M8 8h32v32H8z" fill="none" stroke="#1D6F42" stroke-width="2" />
+              <path d="M16 16h16M16 22h16M16 28h16M16 34h10" stroke="#1D6F42" stroke-width="2" stroke-linecap="round" />
+              <path d="M38 8v32" stroke="#1D6F42" stroke-width="2" />
+            </svg>
+          </div>
+          <h3 class="skill-name">Excel</h3>
+          <p class="skill-desc">Data analysis, pivot tables & dashboards</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 75%; --bar-color: #1D6F42;"></div>
+          </div>
+          <span class="skill-pct">75%</span>
+        </div>
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="skill-icon-wrap" style="--icon-color: #3B82F6;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#3B82F6" opacity="0.15" />
+              <ellipse cx="24" cy="17" rx="14" ry="5" stroke="#3B82F6" stroke-width="2" />
+              <path d="M10 17v14c0 2.76 6.27 5 14 5s14-2.24 14-5V17" stroke="#3B82F6" stroke-width="2" />
+              <path d="M10 24c0 2.76 6.27 5 14 5s14-2.24 14-5" stroke="#3B82F6" stroke-width="2" />
+            </svg>
+          </div>
+          <h3 class="skill-name">SQL</h3>
+          <p class="skill-desc">Queries, joins, aggregation & database design</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 65%; --bar-color: #3B82F6;"></div>
+          </div>
+          <span class="skill-pct">65%</span>
+        </div>
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-icon-wrap" style="--icon-color: #F7BA2B;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#F7BA2B" opacity="0.15" />
+              <path d="M14 10l-4 28M24 10v28M34 10l4 28" stroke="#F7BA2B" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M10 22h28M10 28h28" stroke="#F7BA2B" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="skill-name">Python <span class="badge-pill">Beginner</span></h3>
+          <p class="skill-desc">Pandas, NumPy for data manipulation</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 45%; --bar-color: #F7BA2B;"></div>
+          </div>
+          <span class="skill-pct">45%</span>
+        </div>
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="skill-icon-wrap" style="--icon-color: #F2C811;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#F2C811" opacity="0.15" />
+              <circle cx="24" cy="24" r="12" stroke="#F2C811" stroke-width="2" />
+              <path d="M24 24l-8-8M24 24l9 0M24 24l0-9" stroke="#F2C811" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="skill-name">Power BI</h3>
+          <p class="skill-desc">Interactive dashboards & visual analytics</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 60%; --bar-color: #F2C811;"></div>
+          </div>
+          <span class="skill-pct">60%</span>
+        </div>
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="skill-icon-wrap" style="--icon-color: #8B5CF6;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#8B5CF6" opacity="0.15" />
+              <rect x="8" y="28" width="6" height="12" rx="1" fill="#8B5CF6" opacity="0.8" />
+              <rect x="18" y="20" width="6" height="20" rx="1" fill="#8B5CF6" opacity="0.8" />
+              <rect x="28" y="14" width="6" height="26" rx="1" fill="#8B5CF6" opacity="0.8" />
+              <rect x="38" y="8" width="6" height="32" rx="1" fill="#8B5CF6" opacity="0.9" />
+              <path d="M8 36l10-10 10-6 12-12" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="skill-name">Data Visualization</h3>
+          <p class="skill-desc">Charts, graphs & visual storytelling</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 68%; --bar-color: #8B5CF6;"></div>
+          </div>
+          <span class="skill-pct">68%</span>
+        </div>
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="skill-icon-wrap" style="--icon-color: #06B6D4;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#06B6D4" opacity="0.15" />
+              <path d="M10 12h28v4H10zM10 20h22v4H10zM10 28h28v4H10z" fill="#06B6D4" opacity="0.7" />
+              <path d="M36 32l-4 4 4 4" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" />
+              <circle cx="38" cy="20" r="3" fill="#06B6D4" />
+              <path d="M38 20l-4-4" stroke="#06B6D4" stroke-width="2" />
+            </svg>
+          </div>
+          <h3 class="skill-name">Data Cleaning</h3>
+          <p class="skill-desc">Preprocessing, handling nulls & outliers</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 70%; --bar-color: #06B6D4;"></div>
+          </div>
+          <span class="skill-pct">70%</span>
+        </div>
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="skill-icon-wrap" style="--icon-color: #EC4899;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#EC4899" opacity="0.15" />
+              <path d="M14 34c0-5.52 4.48-10 10-10s10 4.48 10 10" stroke="#EC4899" stroke-width="2" />
+              <circle cx="24" cy="18" r="6" stroke="#EC4899" stroke-width="2" />
+              <path d="M10 42h28" stroke="#EC4899" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="skill-name">Statistics <span class="badge-pill">Basic</span></h3>
+          <p class="skill-desc">Mean, median, distributions & correlation</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 50%; --bar-color: #EC4899;"></div>
+          </div>
+          <span class="skill-pct">50%</span>
+        </div>
+
+        <div class="skill-card glass-card" data-aos="fade-up" data-aos-delay="350">
+          <div class="skill-icon-wrap" style="--icon-color: #10B981;">
+            <svg class="skill-icon" viewBox="0 0 48 48" fill="none">
+              <rect width="48" height="48" rx="8" fill="#10B981" opacity="0.15" />
+              <path d="M24 8l4 8 9 1.3-6.5 6.3 1.5 9L24 28l-8 4.6 1.5-9L11 17.3l9-1.3z" stroke="#10B981"
+                stroke-width="2" stroke-linejoin="round" />
+              <path d="M16 38l4-4 4 4 4-4 4 4" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="skill-name">Problem Solving</h3>
+          <p class="skill-desc">Analytical thinking & logical reasoning</p>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" style="--progress: 80%; --bar-color: #10B981;"></div>
+          </div>
+          <span class="skill-pct">80%</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS SECTION ========== -->
+  <section id="projects" class="section projects">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">What I've Built</span>
+        <h2 class="section-title">My <span class="accent">Projects</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="project-header">
+            <div class="project-icon" style="--proj-color: #1D6F42;">
+              <svg width="28" height="28" fill="none" stroke="#1D6F42" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+            </div>
+            <div class="project-tags">
+              <span class="tag" style="--tag-c: #1D6F42;">Excel</span>
+            </div>
+          </div>
+          <h3 class="project-title">Sales Data Analysis Dashboard</h3>
+          <p class="project-desc">Analyzed a comprehensive sales dataset and built an interactive dashboard to visualize
+            KPIs, trends, and regional performance metrics using Excel pivot tables and charts.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-dot" style="background:#1D6F42;"></span> Excel
+            </div>
+            <a href="#" class="project-link" id="proj1Link">
+              View Details
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-header">
+            <div class="project-icon" style="--proj-color: #F7BA2B;">
+              <svg width="28" height="28" fill="none" stroke="#F7BA2B" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v4l3 3" />
+              </svg>
+            </div>
+            <div class="project-tags">
+              <span class="tag" style="--tag-c: #F7BA2B;">Python</span>
+              <span class="tag" style="--tag-c: #3B82F6;">Pandas</span>
+            </div>
+          </div>
+          <h3 class="project-title">Customer Segmentation</h3>
+          <p class="project-desc">Applied clustering techniques using Python and Pandas to segment customers based on
+            purchasing behavior, helping identify high-value customer groups for targeted marketing.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-dot" style="background:#F7BA2B;"></span> Python, Pandas
+            </div>
+            <a href="#" class="project-link" id="proj2Link">
+              View Details
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-header">
+            <div class="project-icon" style="--proj-color: #06B6D4;">
+              <svg width="28" height="28" fill="none" stroke="#06B6D4" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 6h16M4 10h16M4 14h10M4 18h6" />
+              </svg>
+            </div>
+            <div class="project-tags">
+              <span class="tag" style="--tag-c: #06B6D4;">Excel</span>
+              <span class="tag" style="--tag-c: #F7BA2B;">Python</span>
+            </div>
+          </div>
+          <h3 class="project-title">Data Cleaning Project</h3>
+          <p class="project-desc">Cleaned and preprocessed a messy real-world dataset by handling missing values,
+            removing duplicates, standardizing formats, and preparing the data for analytical modeling.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-dot" style="background:#06B6D4;"></span> Excel, Python
+            </div>
+            <a href="#" class="project-link" id="proj3Link">
+              View Details
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-header">
+            <div class="project-icon" style="--proj-color: #F2C811;">
+              <svg width="28" height="28" fill="none" stroke="#F2C811" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 12l-4-4M12 12l4-4M12 12v5" />
+              </svg>
+            </div>
+            <div class="project-tags">
+              <span class="tag" style="--tag-c: #F2C811;">Power BI</span>
+            </div>
+          </div>
+          <h3 class="project-title">Power BI Dashboard</h3>
+          <p class="project-desc">Designed an interactive business intelligence dashboard with dynamic filters, slicers,
+            and drill-through capabilities to provide real-time insights from complex datasets.</p>
+          <div class="project-footer">
+            <div class="project-tech">
+              <span class="tech-dot" style="background:#F2C811;"></span> Power BI
+            </div>
+            <a href="#" class="project-link" id="proj4Link">
+              View Details
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATES SECTION ========== -->
+  <section id="certificates" class="section certificates">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Credentials</span>
+        <h2 class="section-title">My <span class="accent">Certificates</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="certs-grid">
+
+        <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="cert-ribbon"></div>
+          <div class="cert-logo google-logo">G</div>
+          <div class="cert-body">
+            <h3 class="cert-title">Data Analytics Fundamentals</h3>
+            <p class="cert-platform">Google</p>
+            <p class="cert-date">📅 Jan 2025</p>
+          </div>
+          <a href="#" class="btn btn-cert" id="cert1Btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
+            View Certificate
+          </a>
+        </div>
+
+        <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="cert-ribbon"></div>
+          <div class="cert-logo coursera-logo">C</div>
+          <div class="cert-body">
+            <h3 class="cert-title">Excel for Data Analysis</h3>
+            <p class="cert-platform">Coursera</p>
+            <p class="cert-date">📅 Feb 2025</p>
+          </div>
+          <a href="#" class="btn btn-cert" id="cert2Btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
+            View Certificate
+          </a>
+        </div>
+
+        <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="cert-ribbon"></div>
+          <div class="cert-logo udemy-logo">U</div>
+          <div class="cert-body">
+            <h3 class="cert-title">SQL for Beginners</h3>
+            <p class="cert-platform">Udemy</p>
+            <p class="cert-date">📅 Mar 2025</p>
+          </div>
+          <a href="#" class="btn btn-cert" id="cert3Btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
+            View Certificate
+          </a>
+        </div>
+
+        <div class="cert-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="cert-ribbon"></div>
+          <div class="cert-logo coursera-logo">C</div>
+          <div class="cert-body">
+            <h3 class="cert-title">Python for Data Analysis</h3>
+            <p class="cert-platform">Coursera</p>
+            <p class="cert-date">📅 Apr 2025</p>
+          </div>
+          <a href="#" class="btn btn-cert" id="cert4Btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
+            View Certificate
+          </a>
+        </div>
+
+        <!-- IIT Delhi – DSA in Java Workshop -->
+        <div class="cert-card cert-card-workshop glass-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="cert-ribbon cert-ribbon-iit"></div>
+          <div class="cert-workshop-header">
+            <div class="cert-logo iit-logo">IIT</div>
+            <div class="cert-workshop-badge">1-Day Workshop</div>
+          </div>
+          <div class="cert-workshop-img-wrap">
+            <img src="cert-dsa.jpg" alt="IIT Delhi DSA in Java Workshop Certificate" class="cert-workshop-img"
+              id="certDsaImg"
+              onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span>📜</span><small>Add cert-dsa.jpg to portfolio folder</small></div>'" />
+            <div class="cert-img-overlay-glass">
+              <a href="cert-dsa.jpg" target="_blank" class="cert-zoom-btn" id="certDsaZoom">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                View Full
+              </a>
+            </div>
+          </div>
+          <div class="cert-body">
+            <h3 class="cert-title">DSA in Java</h3>
+            <p class="cert-platform">IIT Delhi</p>
+            <p class="cert-date">📅 2025 &nbsp;·&nbsp; 🏫 Workshop</p>
+          </div>
+          <a href="cert-dsa.jpg" target="_blank" class="btn btn-cert" id="cert5Btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
+            View Certificate
+          </a>
+        </div>
+
+        <!-- IIT Delhi – Ethical Hacking Workshop -->
+        <div class="cert-card cert-card-workshop glass-card" data-aos="fade-up" data-aos-delay="500">
+          <div class="cert-ribbon cert-ribbon-iit"></div>
+          <div class="cert-workshop-header">
+            <div class="cert-logo iit-logo">IIT</div>
+            <div class="cert-workshop-badge">1-Day Workshop</div>
+          </div>
+          <div class="cert-workshop-img-wrap">
+            <img src="cert-hacking.jpg" alt="IIT Delhi Ethical Hacking Workshop Certificate" class="cert-workshop-img"
+              id="certHackingImg"
+              onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span>📜</span><small>Add cert-hacking.jpg to portfolio folder</small></div>'" />
+            <div class="cert-img-overlay-glass">
+              <a href="cert-hacking.jpg" target="_blank" class="cert-zoom-btn" id="certHackingZoom">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                View Full
+              </a>
+            </div>
+          </div>
+          <div class="cert-body">
+            <h3 class="cert-title">Ethical Hacking</h3>
+            <p class="cert-platform">IIT Delhi</p>
+            <p class="cert-date">📅 2025 &nbsp;·&nbsp; 🏫 Workshop</p>
+          </div>
+          <a href="cert-hacking.jpg" target="_blank" class="btn btn-cert" id="cert6Btn">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
+            </svg>
+            View Certificate
+          </a>
+        </div>
+
+        <!-- Hackathon Participation Certificate (PDF) -->
+        <div class="cert-card cert-card-hackathon glass-card" data-aos="fade-up" data-aos-delay="600">
+          <div class="cert-ribbon cert-ribbon-hackathon"></div>
+
+          <div class="cert-hackathon-top">
+            <div class="cert-logo hackathon-logo">🏆</div>
+            <div class="cert-hackathon-pills">
+              <span class="cert-hack-pill">Hackathon</span>
+              <span class="cert-hack-pill cert-pdf-pill">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 3.5L18.5 8H14V3.5zM9 13h6v1.5H9V13zm0 3h6v1.5H9V16zm0-6h3v1.5H9V10z" />
+                </svg>
+                PDF
+              </span>
+            </div>
+          </div>
+
+          <!-- PDF Visual Block -->
+          <div class="cert-pdf-visual">
+            <div class="cert-pdf-icon-wrap">
+              <div class="cert-pdf-doc">
+                <svg width="48" height="60" viewBox="0 0 48 60" fill="none">
+                  <rect width="48" height="60" rx="6" fill="rgba(239,68,68,0.12)" />
+                  <rect x="4" y="4" width="40" height="52" rx="4" fill="rgba(239,68,68,0.08)"
+                    stroke="rgba(239,68,68,0.3)" stroke-width="1" />
+                  <path d="M10 20h28M10 26h20M10 32h24M10 38h16" stroke="rgba(239,68,68,0.5)" stroke-width="2"
+                    stroke-linecap="round" />
+                  <text x="6" y="54" font-size="9" font-weight="800" fill="#EF4444" font-family="Arial">PDF</text>
+                </svg>
+                <div class="cert-pdf-glow"></div>
+              </div>
+              <div class="cert-pdf-lines">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <p class="cert-pdf-hint">📄 Certificate available as PDF</p>
+          </div>
+
+          <div class="cert-body">
+            <h3 class="cert-title">Hackathon Participation</h3>
+            <p class="cert-platform cert-hackathon-platform">Participation Certificate</p>
+            <p class="cert-date">📅 2025 &nbsp;·&nbsp; 🏆 Competition</p>
+          </div>
+
+          <div class="cert-hackathon-actions">
+            <a href="cert-hackathon.pdf" target="_blank" class="btn btn-cert btn-cert-hackathon" id="cert7Btn">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+              </svg>
+              Open PDF
+            </a>
+            <a href="cert-hackathon.pdf" download class="btn btn-cert btn-cert-download" id="cert7DownloadBtn">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EDUCATION SECTION ========== -->
+  <section id="education" class="section education">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Academic Background</span>
+        <h2 class="section-title">My <span class="accent">Education</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="edu-timeline" data-aos="fade-up">
+        <div class="edu-card glass-card">
+          <div class="edu-icon">🎓</div>
+          <div class="edu-content">
+            <div class="edu-period">Currently Pursuing</div>
+            <h3 class="edu-degree">Bachelor of Technology (B.Tech)</h3>
+            <p class="edu-institution">International Institute of Technology and Management</p>
+            <p class="edu-desc">Pursuing a degree in technology with a strong focus on data analytics, programming, and
+              problem-solving. Building expertise in tools and techniques essential for a career in data science.</p>
+            <div class="edu-skills-wrap">
+              <span class="edu-skill-tag">Data Analytics</span>
+              <span class="edu-skill-tag">Python</span>
+              <span class="edu-skill-tag">SQL</span>
+              <span class="edu-skill-tag">Power BI</span>
+              <span class="edu-skill-tag">Statistics</span>
+            </div>
+          </div>
+          <div class="edu-status-badge">In Progress</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" class="section contact">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Contact <span class="accent">Me</span></h2>
+        <div class="title-underline"></div>
+      </div>
+      <div class="contact-grid">
+        <!-- Contact Info -->
+        <div class="contact-info" data-aos="fade-right">
+          <h3 class="contact-subtitle">Let's Work Together</h3>
+          <p class="contact-text">I'm currently open to internship opportunities and collaborative data analytics
+            projects. Feel free to reach out!</p>
+
+          <div class="contact-links">
+            <a href="mailto:sukantrai826@gmail.com" class="contact-link-item glass-card" id="emailLink">
+              <div class="contact-link-icon" style="--link-color: #3B82F6;">
+                <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                  <path
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <span class="contact-link-label">Email</span>
+                <span class="contact-link-value">sukantrai826@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/sukannntttt" target="_blank" rel="noopener" class="contact-link-item glass-card"
+              id="githubLink">
+              <div class="contact-link-icon" style="--link-color: #6E5494;">
+                <svg width="22" height="22" fill="none" stroke="#6E5494" stroke-width="2" viewBox="0 0 24 24">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                </svg>
+              </div>
+              <div>
+                <span class="contact-link-label">GitHub</span>
+                <span class="contact-link-value">github.com/sukannntttt</span>
+              </div>
+            </a>
+
+            <a href="https://linkedin.com/in/sukantrai" target="_blank" rel="noopener"
+              class="contact-link-item glass-card" id="linkedinLink">
+              <div class="contact-link-icon" style="--link-color: #0A66C2;">
+                <svg width="22" height="22" fill="none" stroke="#0A66C2" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </div>
+              <div>
+                <span class="contact-link-label">LinkedIn</span>
+                <span class="contact-link-value">linkedin.com/in/sukantrai</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap" data-aos="fade-left">
+          <form class="contact-form glass-card" id="contactForm" novalidate>
+            <h3 class="form-title">Send a Message</h3>
+            <div class="form-group">
+              <label class="form-label" for="formName">Your Name</label>
+              <input type="text" id="formName" class="form-input" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formEmail">Your Email</label>
+              <input type="email" id="formEmail" class="form-input" placeholder="Enter your email" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formSubject">Subject</label>
+              <input type="text" id="formSubject" class="form-input" placeholder="What's this about?" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="formMessage">Message</label>
+              <textarea id="formMessage" class="form-input form-textarea" placeholder="Write your message here..."
+                rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submitFormBtn">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" />
+              </svg>
+              Send Message
+            </button>
+            <p class="form-success" id="formSuccess">✅ Message sent! I'll get back to you soon.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="#home" class="footer-logo">SR<span class="dot">.</span></a>
+        <p class="footer-tagline">Turning raw data into meaningful insights</p>
+        <div class="footer-socials">
+          <a href="mailto:sukantra826i@gmail.com" class="social-icon" id="footerEmail" aria-label="Email">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <a href="https://github.com/sukannntttt" target="_blank" rel="noopener" class="social-icon" id="footerGithub"
+            aria-label="GitHub">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/sukantrai" target="_blank" rel="noopener" class="social-icon"
+            id="footerLinkedin" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>© 2026 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
+        <p class="footer-sub">Aspiring Data Analyst Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
