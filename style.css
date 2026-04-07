@@ -464,6 +464,50 @@ ul { list-style: none; }
   border-radius: 100px; letter-spacing: 0.5px; text-transform: uppercase;
 }
 
+/* ──────────────────── TOOLS & TECHNOLOGIES ──────────────────── */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.tool-card {
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface-light);
+  border: 1px solid var(--border);
+  transition: all 0.25s ease;
+  cursor: default;
+}
+.tool-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.5);
+}
+.tool-card:hover .tool-icon {
+  transform: rotate(5deg) scale(1.1);
+}
+.tool-icon {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
+}
+.tool-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+@media (max-width: 768px) {
+  .tools-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 480px) {
+  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* ──────────────────── PROJECTS ──────────────────── */
 .projects { background: var(--bg-secondary); }
 .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
