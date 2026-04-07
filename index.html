@@ -758,23 +758,23 @@
 
         <!-- Contact Form -->
         <div class="contact-form-wrap" data-aos="fade-left">
-          <form class="contact-form glass-card" id="contactForm" novalidate>
+          <form class="contact-form glass-card" id="contactForm" action="https://formspree.io/f/mojprzqb" method="POST">
             <h3 class="form-title">Send a Message</h3>
             <div class="form-group">
               <label class="form-label" for="formName">Your Name</label>
-              <input type="text" id="formName" class="form-input" placeholder="Enter your name" required />
+              <input type="text" id="formName" name="name" class="form-input" placeholder="Enter your name" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="formEmail">Your Email</label>
-              <input type="email" id="formEmail" class="form-input" placeholder="Enter your email" required />
+              <input type="email" id="formEmail" name="email" class="form-input" placeholder="Enter your email" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="formSubject">Subject</label>
-              <input type="text" id="formSubject" class="form-input" placeholder="What's this about?" />
+              <input type="text" id="formSubject" name="subject" class="form-input" placeholder="What's this about?" />
             </div>
             <div class="form-group">
               <label class="form-label" for="formMessage">Message</label>
-              <textarea id="formMessage" class="form-input form-textarea" placeholder="Write your message here..."
+              <textarea id="formMessage" name="message" class="form-input form-textarea" placeholder="Write your message here..."
                 rows="5" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-full" id="submitFormBtn">

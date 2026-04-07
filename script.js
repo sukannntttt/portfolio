@@ -113,19 +113,36 @@
   const success = document.getElementById("formSuccess");
   const submitBtn = document.getElementById("submitFormBtn");
 
-  form.addEventListener("submit", e => {
+  form.addEventListener("submit", async e => {
     e.preventDefault();
     const name    = document.getElementById("formName").value.trim();
     const email   = document.getElementById("formEmail").value.trim();
     const message = document.getElementById("formMessage").value.trim();
     if (!name || !email || !message) return highlight(form);
 
-    submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <polyline points="20 6 9 17 4 12"/></svg> Sent!`;
+    submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="31.4 31.4"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></circle></svg> Sending...`;
     submitBtn.disabled = true;
-    success.classList.add("visible");
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      });
+
+      if (response.ok) {
+        submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Sent!`;
+        success.classList.add("visible");
+        form.reset();
+      } else {
+        throw new Error("Failed");
+      }
+    } catch (err) {
+      submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Error`;
+      alert("Failed to send message. Please try hitting my email directly.");
+    }
+
     setTimeout(() => {
-      form.reset();
       submitBtn.innerHTML = `<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg> Send Message`;
       submitBtn.disabled = false;
       success.classList.remove("visible");
