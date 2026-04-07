@@ -7,6 +7,7 @@
 // ─── Typewriter ───────────────────────────────────────────────
 (function initTypewriter() {
   const el   = document.getElementById("typewriter");
+  if (!el) return;
   const words = ["Data Analyst", "Problem Solver", "Insight Creator", "Dashboard Builder"];
   let wi = 0, ci = 0, deleting = false;
 
