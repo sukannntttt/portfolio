@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sukant Rai | Aspiring Data Analyst Portfolio</title>
+  <title>Sukant Rai • Aspiring Data Analyst Portfolio</title>
   <meta name="description"
     content="Sukant Rai – Aspiring Data Analyst. B.Tech student passionate about Excel, SQL, Python, and Power BI. Turning raw data into meaningful insights." />
   <meta name="keywords" content="Sukant Rai, Data Analyst, Portfolio, Excel, SQL, Python, Power BI, Data Science" />
@@ -1013,6 +1013,78 @@
       <path d="M18 15l-6-6-6 6" />
     </svg>
   </button>
+
+  <!-- ========== AI PORTFOLIO ASSISTANT CHATBOT ========== -->
+  <!-- Floating Chat Toggle Button -->
+  <button class="chat-fab" id="chatFab" aria-label="Open AI Portfolio Assistant">
+    <span class="chat-fab-icon chat-fab-open">
+      <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+      </svg>
+    </span>
+    <span class="chat-fab-icon chat-fab-close" style="display:none;">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </span>
+    <span class="chat-fab-pulse"></span>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="chat-window" id="chatWindow" aria-label="AI Portfolio Assistant chat">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-avatar">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div class="chat-header-info">
+          <span class="chat-title">AI Portfolio Assistant</span>
+          <span class="chat-status"><span class="chat-status-dot"></span>Online</span>
+        </div>
+      </div>
+      <button class="chat-header-close" id="chatClose" aria-label="Close chat">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="chat-messages" id="chatMessages">
+      <!-- Welcome message injected by JS -->
+    </div>
+
+    <!-- Quick Prompts -->
+    <div class="chat-quick-prompts" id="chatQuickPrompts">
+      <button class="chat-chip" data-prompt="What skills does Sukant have?">🛠️ Skills</button>
+      <button class="chat-chip" data-prompt="What tools does Sukant use?">⚙️ Tools</button>
+      <button class="chat-chip" data-prompt="Tell me about Sukant's education">🎓 Education</button>
+      <button class="chat-chip" data-prompt="What is Sukant's goal?">🎯 Goal</button>
+      <button class="chat-chip" data-prompt="What projects has Sukant worked on?">📊 Projects</button>
+    </div>
+
+    <!-- Input Area -->
+    <div class="chat-input-area">
+      <textarea
+        class="chat-input"
+        id="chatInput"
+        placeholder="Ask about Sukant's skills, tools, resume…"
+        rows="1"
+        aria-label="Chat message input"
+      ></textarea>
+      <button class="chat-send" id="chatSend" aria-label="Send message">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <p class="chat-footer-note">Powered by OpenRouter · AI may make mistakes</p>
+  </div>
+  <!-- ========== END CHATBOT ========== -->
 
   <script src="script.js"></script>
 </body>

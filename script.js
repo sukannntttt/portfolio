@@ -6,7 +6,7 @@
 
 // ─── Typewriter ───────────────────────────────────────────────
 (function initTypewriter() {
-  const el   = document.getElementById("typewriter");
+  const el = document.getElementById("typewriter");
   if (!el) return;
   const words = ["Data Analyst", "Problem Solver", "Insight Creator", "Dashboard Builder"];
   let wi = 0, ci = 0, deleting = false;
@@ -47,8 +47,8 @@
 
 // ─── Hamburger menu ───────────────────────────────────────────
 (function initHamburger() {
-  const btn   = document.getElementById("hamburger");
-  const menu  = document.getElementById("navLinks");
+  const btn = document.getElementById("hamburger");
+  const menu = document.getElementById("navLinks");
   btn.addEventListener("click", () => {
     menu.classList.toggle("open");
     btn.querySelectorAll("span").forEach((s, i) => {
@@ -110,14 +110,14 @@
 
 // ─── Contact Form ─────────────────────────────────────────────
 (function initContactForm() {
-  const form    = document.getElementById("contactForm");
+  const form = document.getElementById("contactForm");
   const success = document.getElementById("formSuccess");
   const submitBtn = document.getElementById("submitFormBtn");
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    const name    = document.getElementById("formName").value.trim();
-    const email   = document.getElementById("formEmail").value.trim();
+    const name = document.getElementById("formName").value.trim();
+    const email = document.getElementById("formEmail").value.trim();
     const message = document.getElementById("formMessage").value.trim();
     if (!name || !email || !message) return highlight(form);
 
@@ -166,7 +166,7 @@
   let W, H, particles = [];
 
   function resize() {
-    W = canvas.width  = container.offsetWidth;
+    W = canvas.width = container.offsetWidth;
     H = canvas.height = container.offsetHeight;
   }
   window.addEventListener("resize", resize, { passive: true });
@@ -251,7 +251,7 @@ window.addEventListener("load", () => {
   if (!img || !img.complete) return;
   applyGrayscaleCanvas(img);
 });
-document.getElementById("profilePhoto").addEventListener("load", function() {
+document.getElementById("profilePhoto").addEventListener("load", function () {
   applyGrayscaleCanvas(this);
 });
 
@@ -274,9 +274,9 @@ window.addEventListener("scroll", () => {
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
-      const el  = e.target;
+      const el = e.target;
       const end = parseInt(el.textContent);
-      let  cur  = 0;
+      let cur = 0;
       const step = () => {
         cur++;
         el.textContent = cur + "+";
@@ -293,11 +293,293 @@ window.addEventListener("scroll", () => {
 document.querySelectorAll(".project-card, .cert-card").forEach(card => {
   card.addEventListener("mousemove", e => {
     const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width  - 0.5;
-    const y = (e.clientY - rect.top)  / rect.height - 0.5;
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
     card.style.transform = `translateY(-6px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
   });
   card.addEventListener("mouseleave", () => {
     card.style.transform = "";
   });
 });
+
+// ═══════════════════════════════════════════════════════════════
+// AI PORTFOLIO ASSISTANT CHATBOT
+// ═══════════════════════════════════════════════════════════════
+(function initChatbot() {
+  "use strict";
+
+  // ── CONFIG ──────────────────────────────────────────────────
+  // IMPORTANT: Replace with your OpenRouter API key.
+  // Get a free key at https://openrouter.ai → Dashboard → Keys
+  
+  const MODEL = "mistralai/mistral-7b-instruct:free"; // Free model on OpenRouter
+
+  const SYSTEM_PROMPT = `You are an AI Portfolio Assistant for Sukant Rai, an aspiring Data Analyst. Answer questions about his skills, tools, education, resume, and goals. Keep answers short (2-4 sentences), professional, and friendly. Do not make up information beyond what is provided.
+
+About Sukant Rai:
+- Name: Sukant Rai
+- Role: Aspiring Data Analyst
+- Education: B.Tech at International Institute of Technology and Management (Currently Pursuing)
+- Skills: Data Analysis, Data Cleaning, Data Visualization, Dashboard Creation
+- Tools: Excel, SQL, Python, Power BI, Pandas, NumPy, Matplotlib, Jupyter Notebook, GitHub
+- Goal: To become a Data Analyst and work on real-world datasets, currently seeking internship opportunities
+- Projects: Sales Data Analysis Dashboard (Excel), Customer Segmentation (Python/Pandas), Data Cleaning Project (Excel/Python), Power BI Dashboard
+- Certificates: Data Analytics Fundamentals (Google), Excel for Data Analysis (Coursera), SQL for Beginners (Udemy), Python for Data Analysis (Coursera), DSA in Java workshop (IIT Delhi), Ethical Hacking workshop (IIT Delhi)
+- Location: Delhi, India
+- Contact: sukantrai826@gmail.com | GitHub: github.com/sukannntttt | LinkedIn: linkedin.com/in/sukantrai`;
+
+  // ── STATE ──────────────────────────────────────────────────
+  let isOpen = false;
+  let isLoading = false;
+  let chatHistory = []; // { role, content }[]
+
+  // ── ELEMENTS ───────────────────────────────────────────────
+  const fab = document.getElementById("chatFab");
+  const window_ = document.getElementById("chatWindow");
+  const closeBtn = document.getElementById("chatClose");
+  const messages = document.getElementById("chatMessages");
+  const input = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("chatSend");
+  const quickChips = document.querySelectorAll(".chat-chip");
+  const fabOpen = fab.querySelector(".chat-fab-open");
+  const fabClose = fab.querySelector(".chat-fab-close");
+
+  if (!fab || !window_ || !messages || !input || !sendBtn) return;
+
+  // ── HELPERS ────────────────────────────────────────────────
+  function getTime() {
+    return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function scrollToBottom() {
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function createMsgEl(role, text, isError = false) {
+    const isUser = role === "user";
+    const msgDiv = document.createElement("div");
+    msgDiv.className = `chat-msg ${isUser ? "user-msg" : "ai-msg"}`;
+
+    const avatarDiv = document.createElement("div");
+    avatarDiv.className = "chat-msg-avatar";
+    avatarDiv.innerHTML = isUser
+      ? `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`
+      : `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`;
+
+    const bubbleDiv = document.createElement("div");
+    bubbleDiv.className = "chat-bubble" + (isError ? " chat-error-bubble" : "");
+    bubbleDiv.textContent = text;
+
+    if (!isUser) {
+      const inner = document.createElement("div");
+      inner.appendChild(avatarDiv);
+      inner.appendChild(bubbleDiv);
+      inner.style.display = "flex";
+      inner.style.gap = "8px";
+      inner.style.alignItems = "flex-end";
+      msgDiv.appendChild(inner);
+    } else {
+      const inner = document.createElement("div");
+      inner.appendChild(avatarDiv);
+      inner.appendChild(bubbleDiv);
+      inner.style.display = "flex";
+      inner.style.gap = "8px";
+      inner.style.alignItems = "flex-end";
+      msgDiv.appendChild(inner);
+    }
+
+    return msgDiv;
+  }
+
+  function addMessage(role, text, isError = false) {
+    const isUser = role === "user";
+    const wrap = document.createElement("div");
+    wrap.className = `chat-msg ${isUser ? "user-msg" : "ai-msg"}`;
+
+    const avatarDiv = document.createElement("div");
+    avatarDiv.className = "chat-msg-avatar";
+    avatarDiv.innerHTML = isUser
+      ? `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`
+      : `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`;
+
+    const bubbleDiv = document.createElement("div");
+    bubbleDiv.className = "chat-bubble" + (isError ? " chat-error-bubble" : "");
+    bubbleDiv.textContent = text;
+
+    wrap.appendChild(avatarDiv);
+    wrap.appendChild(bubbleDiv);
+    messages.appendChild(wrap);
+    scrollToBottom();
+
+    if (!isError) chatHistory.push({ role, content: text });
+    return wrap;
+  }
+
+  function showTyping() {
+    const typing = document.createElement("div");
+    typing.className = "chat-typing";
+    typing.id = "chatTyping";
+
+    const avatarDiv = document.createElement("div");
+    avatarDiv.className = "chat-msg-avatar";
+    avatarDiv.style.background = "linear-gradient(135deg, #3B82F6, #8B5CF6)";
+    avatarDiv.style.color = "#fff";
+    avatarDiv.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`;
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-typing-bubble";
+    [1, 2, 3].forEach(() => {
+      const dot = document.createElement("div");
+      dot.className = "chat-typing-dot";
+      bubble.appendChild(dot);
+    });
+
+    typing.appendChild(avatarDiv);
+    typing.appendChild(bubble);
+    messages.appendChild(typing);
+    scrollToBottom();
+    return typing;
+  }
+
+  function removeTyping() {
+    const el = document.getElementById("chatTyping");
+    if (el) el.remove();
+  }
+
+  // ── WELCOME MESSAGE ────────────────────────────────────────
+  function injectWelcome() {
+    const wrap = document.createElement("div");
+    wrap.className = "chat-msg ai-msg";
+
+    const avatarDiv = document.createElement("div");
+    avatarDiv.className = "chat-msg-avatar";
+    avatarDiv.style.background = "linear-gradient(135deg, #3B82F6, #8B5CF6)";
+    avatarDiv.style.color = "#fff";
+    avatarDiv.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`;
+
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.innerHTML = `👋 Hi! I'm the <strong>AI Portfolio Assistant</strong> for Sukant Rai.<br><br>Ask me anything about his skills, tools, education, projects, or goals!`;
+
+    wrap.appendChild(avatarDiv);
+    wrap.appendChild(bubble);
+    messages.appendChild(wrap);
+  }
+
+  // ── API CALL ───────────────────────────────────────────────
+  async function callOpenRouter(userMessage) {
+
+    const payload = {
+      model: MODEL,
+      messages: [
+        { role: "system", content: SYSTEM_PROMPT },
+        ...chatHistory.slice(-10), // last 10 messages for context
+        { role: "user", content: userMessage }
+      ],
+      max_tokens: 300,
+      temperature: 0.7,
+    };
+
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+        "Content-Type": "application/json",
+        "HTTP-Referer": window.location.href,
+        "X-Title": "Sukant Rai Portfolio Assistant"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.error?.message || `HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.choices[0]?.message?.content?.trim() || "Sorry, I couldn't generate a response.";
+  }
+
+  // ── SEND MESSAGE ───────────────────────────────────────────
+  async function sendMessage(text) {
+    text = (text || input.value).trim();
+    if (!text || isLoading) return;
+
+    input.value = "";
+    input.style.height = "auto";
+    isLoading = true;
+    sendBtn.disabled = true;
+
+    // Add user message
+    addMessage("user", text);
+
+    // Show typing
+    const typingEl = showTyping();
+
+    try {
+      const reply = await callOpenRouter(text);
+      removeTyping();
+      addMessage("assistant", reply);
+    } catch (err) {
+      removeTyping();
+      addMessage("assistant", `❌ Error: ${err.message}. Please try again.`, true);
+    } finally {
+      isLoading = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  // ── TOGGLE OPEN/CLOSE ──────────────────────────────────────
+  function openChat() {
+    isOpen = true;
+    window_.classList.add("chat-open");
+    fabOpen.style.display = "none";
+    fabClose.style.display = "flex";
+    fab.setAttribute("aria-label", "Close AI Portfolio Assistant");
+    setTimeout(() => input.focus(), 400);
+  }
+
+  function closeChat() {
+    isOpen = false;
+    window_.classList.remove("chat-open");
+    fabOpen.style.display = "flex";
+    fabClose.style.display = "none";
+    fab.setAttribute("aria-label", "Open AI Portfolio Assistant");
+  }
+
+  // ── EVENT LISTENERS ────────────────────────────────────────
+  fab.addEventListener("click", () => isOpen ? closeChat() : openChat());
+  closeBtn.addEventListener("click", closeChat);
+
+  sendBtn.addEventListener("click", () => sendMessage());
+
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // Auto-grow textarea
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 100) + "px";
+  });
+
+  // Quick chips
+  quickChips.forEach(chip => {
+    chip.addEventListener("click", () => {
+      sendMessage(chip.dataset.prompt);
+    });
+  });
+
+  // Close on Escape
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && isOpen) closeChat();
+  });
+
+  // ── INIT ───────────────────────────────────────────────────
+  injectWelcome();
+
+})();
