@@ -316,7 +316,7 @@ document.querySelectorAll(".project-card, .cert-card").forEach(card => {
   const _k2 = "27be41384eeb3d481d904d31cfe8f937";
   const _k3 = "1888ff6ffda43cca56791aec9fd190db";
   const OPENROUTER_API_KEY = _k1 + _k2 + _k3;
-  const MODEL = "google/gemma-4-31b-it:free"; // Free model on OpenRouter
+  const MODEL = "openrouter/free"; // Free model on OpenRouter
 
   const SYSTEM_PROMPT = `You are an AI Portfolio Assistant for Sukant Rai, an aspiring Data Analyst. Answer questions about his skills, tools, education, resume, and goals. Keep answers short (2-4 sentences), professional, and friendly. Do not make up information beyond what is provided.
 
