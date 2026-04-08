@@ -471,8 +471,7 @@ About Sukant Rai:
   }
 
   // ── API CALL ───────────────────────────────────────────────
-  async function callOpenRouter(userMessage) {
-
+  async function callOpenRouter(userMessage, retries = 2) {
     const payload = {
       model: MODEL,
       messages: [
@@ -480,28 +479,38 @@ About Sukant Rai:
         ...chatHistory.slice(-10), // last 10 messages for context
         { role: "user", content: userMessage }
       ],
-      max_tokens: 300,
+      max_tokens: 2000, // Increased for reasoning models
       temperature: 0.7,
     };
 
-    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
-        "Content-Type": "application/json",
-        "HTTP-Referer": window.location.href,
-        "X-Title": "Sukant Rai Portfolio Assistant"
-      },
-      body: JSON.stringify(payload)
-    });
+    try {
+      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": window.location.href,
+          "X-Title": "Sukant Rai Portfolio Assistant"
+        },
+        body: JSON.stringify(payload)
+      });
 
-    if (!response.ok) {
-      const err = await response.json().catch(() => ({}));
-      throw new Error(err.error?.message || `HTTP ${response.status}`);
+      if (!response.ok) {
+        const err = await response.json().catch(() => ({}));
+        throw new Error(err.error?.message || `HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      const content = data.choices[0]?.message?.content;
+      return (content || "").trim() || "Sorry, I couldn't generate a response.";
+    } catch (err) {
+      if (retries > 0 && err.message.includes("Provider returned error")) {
+        console.log("Retrying due to provider error...");
+        await new Promise(r => setTimeout(r, 1000));
+        return await callOpenRouter(userMessage, retries - 1);
+      }
+      throw err;
     }
-
-    const data = await response.json();
-    return data.choices[0]?.message?.content?.trim() || "Sorry, I couldn't generate a response.";
   }
 
   // ── SEND MESSAGE ───────────────────────────────────────────
