@@ -1287,3 +1287,41 @@ ul { list-style: none; }
   }
   .chat-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; }
 }
+
+/* -- Skill Level Badges (replaces % bars) -------------------- */
+.skill-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.skill-level::before {
+  content: '';
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.level-beginner {
+  background: rgba(251,191,36,0.1);
+  border: 1px solid rgba(251,191,36,0.3);
+  color: #FCD34D;
+}
+.level-beginner::before { background: #FCD34D; }
+.level-intermediate {
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.3);
+  color: #60A5FA;
+}
+.level-intermediate::before { background: #60A5FA; }
+.level-advanced {
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.3);
+  color: #34D399;
+}
+.level-advanced::before { background: #34D399; }
