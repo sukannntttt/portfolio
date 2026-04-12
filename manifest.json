@@ -1,0 +1,52 @@
+{
+  "name": "Sukant Rai – Data Analyst Portfolio",
+  "short_name": "SR Portfolio",
+  "description": "Aspiring Data Analyst portfolio by Sukant Rai. Excel, SQL, Python, Power BI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080C14",
+  "theme_color": "#3B82F6",
+  "categories": ["portfolio", "education", "technology"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/og-banner.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Sukant Rai Portfolio Homepage"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Contact Me",
+      "short_name": "Contact",
+      "description": "Jump to the contact section",
+      "url": "/#contact",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "My Projects",
+      "short_name": "Projects",
+      "description": "View my data analyst projects",
+      "url": "/#projects",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
