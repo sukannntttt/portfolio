@@ -309,14 +309,9 @@ document.querySelectorAll(".project-card, .cert-card").forEach(card => {
   "use strict";
 
   // ── CONFIG ──────────────────────────────────────────────────
-  // IMPORTANT: Replace with your OpenRouter API key.
-  // Get a free key at https://openrouter.ai → Dashboard → Keys
-  // Obfuscated to bypass GitHub secret scanning
-  const _k1 = "sk-or-v1-";
-  const _k2 = "27be41384eeb3d481d904d31cfe8f937";
-  const _k3 = "1888ff6ffda43cca56791aec9fd190db";
-  const OPENROUTER_API_KEY = _k1 + _k2 + _k3;
-  const MODEL = "openrouter/free"; // Free model on OpenRouter
+  // API key is stored safely in Netlify environment variables — NOT here.
+  // The frontend calls our own serverless function which talks to Groq.
+  const MODEL = "llama-3.1-8b-instant";
 
   const SYSTEM_PROMPT = `You are an AI Portfolio Assistant for Sukant Rai, an aspiring Data Analyst. Answer questions about his skills, tools, education, resume, and goals. Keep answers short (2-4 sentences), professional, and friendly. Do not make up information beyond what is provided.
 
@@ -471,46 +466,34 @@ About Sukant Rai:
   }
 
   // ── API CALL ───────────────────────────────────────────────
-  async function callOpenRouter(userMessage, retries = 2) {
+  async function callOpenAI(userMessage) {
     const payload = {
       model: MODEL,
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
-        ...chatHistory.slice(-10), // last 10 messages for context
+        ...chatHistory.slice(-10),
         { role: "user", content: userMessage }
       ],
-      max_tokens: 2000, // Increased for reasoning models
+      max_tokens: 500,
       temperature: 0.7,
     };
 
-    try {
-      const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${OPENROUTER_API_KEY}`,
-          "Content-Type": "application/json",
-          "HTTP-Referer": window.location.href,
-          "X-Title": "Sukant Rai Portfolio Assistant"
-        },
-        body: JSON.stringify(payload)
-      });
+    const response = await fetch("/.netlify/functions/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
 
-      if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        throw new Error(err.error?.message || `HTTP ${response.status}`);
-      }
-
-      const data = await response.json();
-      const content = data.choices[0]?.message?.content;
-      return (content || "").trim() || "Sorry, I couldn't generate a response.";
-    } catch (err) {
-      if (retries > 0 && err.message.includes("Provider returned error")) {
-        console.log("Retrying due to provider error...");
-        await new Promise(r => setTimeout(r, 1000));
-        return await callOpenRouter(userMessage, retries - 1);
-      }
-      throw err;
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.error?.message || `HTTP ${response.status}`);
     }
+
+    const data = await response.json();
+    const content = data.choices[0]?.message?.content;
+    return (content || "").trim() || "Sorry, I couldn't generate a response.";
   }
 
   // ── SEND MESSAGE ───────────────────────────────────────────
@@ -530,7 +513,7 @@ About Sukant Rai:
     const typingEl = showTyping();
 
     try {
-      const reply = await callOpenRouter(text);
+      const reply = await callOpenAI(text);
       removeTyping();
       addMessage("assistant", reply);
     } catch (err) {
