@@ -1325,3 +1325,71 @@ ul { list-style: none; }
   color: #34D399;
 }
 .level-advanced::before { background: #34D399; }
+
+/* ──────────────────── HIRE ME BANNER ──────────────────── */
+.hire-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1100;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #1e3a5f 0%, #1a1a4e 50%, #1e3a5f 100%);
+  border-bottom: 1px solid rgba(59,130,246,0.3);
+  font-size: 0.85rem; font-weight: 500; color: #e2e8f0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  animation: slideDown 0.5s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+.hire-banner-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #10B981; flex-shrink: 0;
+  animation: pulseGreen 2s ease-in-out infinite;
+}
+.hire-banner-btn {
+  padding: 4px 16px; background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+  border-radius: 100px; color: #fff; font-weight: 700; font-size: 0.8rem;
+  flex-shrink: 0; transition: 0.3s ease; white-space: nowrap;
+}
+.hire-banner-btn:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(59,130,246,0.4); }
+.hire-banner-close {
+  background: none; border: none; color: rgba(255,255,255,0.5); font-size: 1.2rem;
+  cursor: pointer; padding: 0 4px; line-height: 1; flex-shrink: 0;
+  transition: color 0.2s ease; margin-left: 4px;
+}
+.hire-banner-close:hover { color: #fff; }
+@keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* Push navbar down when banner is visible */
+body:has(.hire-banner:not([style*="display: none"])) .navbar { top: 42px; }
+
+/* ──────────────────── THEME TOGGLE ──────────────────── */
+.theme-toggle {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%; width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text-primary);
+  transition: var(--transition); flex-shrink: 0;
+}
+.theme-toggle:hover { background: rgba(59,130,246,0.15); border-color: var(--blue); color: var(--blue); transform: rotate(20deg); }
+
+/* ──────────────────── LIGHT MODE ──────────────────── */
+body.light-mode {
+  --bg-primary:    #f8fafc;
+  --bg-secondary:  #f1f5f9;
+  --bg-card:       rgba(0,0,0,0.04);
+  --bg-card-hover: rgba(0,0,0,0.07);
+  --border:        rgba(0,0,0,0.1);
+  --border-hover:  rgba(59,130,246,0.5);
+  --text-primary:  #0f172a;
+  --text-secondary:#334155;
+  --text-muted:    #64748b;
+  --gradient-hero: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 50%, #ede9fe 100%);
+  --shadow-sm:  0 2px 12px rgba(0,0,0,0.08);
+  --shadow-md:  0 8px 32px rgba(0,0,0,0.12);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.15);
+}
+body.light-mode .navbar.scrolled { background: rgba(248,250,252,0.92); border-bottom-color: rgba(0,0,0,0.08); }
+body.light-mode .nav-links { background: rgba(248,250,252,0.97); }
+body.light-mode .hero-photo { border-color: #dbeafe; }
+body.light-mode .hire-banner { background: linear-gradient(90deg,#dbeafe,#ede9fe,#dbeafe); border-bottom-color: rgba(59,130,246,0.2); color: #1e3a5f; }
+body.light-mode .hire-banner-close { color: rgba(0,0,0,0.4); }
+body.light-mode .hire-banner-close:hover { color: #000; }
+body.light-mode .form-input { background: rgba(0,0,0,0.03); color: #0f172a; }
+body.light-mode .theme-toggle { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); color: #0f172a; }

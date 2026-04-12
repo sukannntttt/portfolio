@@ -19,13 +19,15 @@
   <meta property="og:url" content="https://portfoliosukant.netlify.app/" />
   <meta property="og:title" content="Sukant Rai • Aspiring Data Analyst Portfolio" />
   <meta property="og:description" content="Sukant Rai – Aspiring Data Analyst. B.Tech student passionate about Excel, SQL, Python, and Power BI. Turning raw data into meaningful insights." />
-  <meta property="og:image" content="https://portfoliosukant.netlify.app/profile.jpg" />
+  <meta property="og:image" content="https://portfoliosukant.netlify.app/og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sukant Rai • Aspiring Data Analyst Portfolio" />
   <meta name="twitter:description" content="Sukant Rai – Aspiring Data Analyst skilled in Excel, SQL, Python, and Power BI." />
-  <meta name="twitter:image" content="https://portfoliosukant.netlify.app/profile.jpg" />
+  <meta name="twitter:image" content="https://portfoliosukant.netlify.app/og-banner.png" />
 
   <!-- JSON-LD Structured Data for Google Rich Results -->
   <script type="application/ld+json">
@@ -63,6 +65,15 @@
 
 <body>
 
+  <!-- ========== HIRE ME BANNER ========== -->
+  <div id="hireBanner" class="hire-banner">
+    <span class="hire-banner-dot"></span>
+    <span>🚀 <strong>Available for Internship</strong> — Aspiring Data Analyst open to opportunities in Delhi &amp; Remote</span>
+    <a href="#contact" class="hire-banner-btn">Hire Me</a>
+    <button class="hire-banner-close" id="hireBannerClose" aria-label="Close banner">&times;</button>
+  </div>
+  <!-- ========== END HIRE ME BANNER ========== -->
+
   <!-- ========== NAVIGATION ========== -->
   <nav id="navbar" class="navbar">
     <div class="nav-container">
@@ -78,6 +89,18 @@
         <li><a href="#education" class="nav-link">Education</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
+      <!-- Dark/Light Toggle -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
       <button class="hamburger" id="hamburger" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
@@ -106,17 +129,15 @@
         <!-- SEO: full name context for crawlers -->
         <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;" aria-hidden="true">Sukant Rai is an aspiring Data Analyst from Delhi, India. B.Tech student at International Institute of Technology and Management skilled in Excel, SQL, Python, and Power BI.</p>
         <div class="hero-subtitle-static" style="margin-bottom: 2rem;">
-          <div
-            style="font-size: var(--text-lg); font-weight: 500; margin-bottom: 0.3rem; letter-spacing: -0.01em; color: var(--text-color);">
-            Aspiring Data Analyst
+          <!-- Typing animation -->
+          <div style="font-size: clamp(1.1rem,2.5vw,1.45rem); font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.01em; font-family: var(--font-mono); color: var(--text-primary); min-height: 2rem; display:flex; align-items:center; gap:4px;">
+            <span id="typedText" style="color: var(--blue);"></span><span class="cursor-blink" style="color:var(--blue);">|</span>
           </div>
-          <div
-            style="font-size: 1.1rem; font-weight: 500; color: var(--accent); margin-bottom: 0.7rem; font-family: monospace;">
-            Excel <span style="opacity: 0.4;">•</span> SQL <span style="opacity: 0.4;">•</span> Python <span
-              style="opacity: 0.4;">•</span> Power BI
+          <div style="font-size: 1rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 0.7rem; font-family: monospace; letter-spacing: 0.5px;">
+            Excel &nbsp;<span style="opacity: 0.3;">•</span>&nbsp; SQL &nbsp;<span style="opacity: 0.3;">•</span>&nbsp; Python &nbsp;<span style="opacity: 0.3;">•</span>&nbsp; Power BI
           </div>
-          <div style="font-size: var(--text-base); opacity: 0.8; font-style: italic;">
-            "Turning data into actionable insights"
+          <div style="font-size: 0.95rem; opacity: 0.7; font-style: italic; color: var(--text-secondary);">
+            &ldquo;Turning data into actionable insights&rdquo;
           </div>
         </div>
         <div class="hero-btns">
@@ -1024,18 +1045,13 @@
       </div>
       <div class="footer-divider"></div>
       <div class="footer-bottom">
-        <p>© 2026 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
-        <p class="footer-sub">Aspiring Data Analyst Portfolio</p>
+        <p>© 2025 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
+        <p class="footer-sub">Aspiring Data Analyst Portfolio &nbsp;&bull;&nbsp; 👁️ <span id="visitorCount">...</span> visitors &nbsp;&bull;&nbsp; Updated Apr 2025</p>
       </div>
     </div>
   </footer>
 
-  <!-- Back to Top -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-      <path d="M18 15l-6-6-6 6" />
-    </svg>
-  </button>
+
 
   <!-- ========== AI PORTFOLIO ASSISTANT CHATBOT ========== -->
   <!-- Floating Chat Toggle Button -->
@@ -1116,7 +1132,72 @@
   </footer>
   <!-- ========== END SEO FOOTER ========== -->
 
+  <!-- ========== SCROLL TO TOP ========== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
   <script src="script.js"></script>
+  <script>
+    // ── TYPING ANIMATION ──
+    const phrases = [
+      'Aspiring Data Analyst',
+      'Excel Enthusiast',
+      'SQL Developer',
+      'Python Learner',
+      'Power BI Explorer',
+      'Data Storyteller'
+    ];
+    let pi = 0, ci = 0, deleting = false;
+    const el = document.getElementById('typedText');
+    function typeLoop() {
+      const word = phrases[pi];
+      el.textContent = deleting ? word.slice(0, ci--) : word.slice(0, ci++);
+      let delay = deleting ? 60 : 100;
+      if (!deleting && ci === word.length + 1) { delay = 1800; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 400; }
+      setTimeout(typeLoop, delay);
+    }
+    typeLoop();
+
+    // ── SCROLL TO TOP ──
+    const btn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 400));
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ── DARK / LIGHT TOGGLE ──
+    const toggle = document.getElementById('themeToggle');
+    const sunIcon = toggle.querySelector('.icon-sun');
+    const moonIcon = toggle.querySelector('.icon-moon');
+    function applyTheme(light) {
+      document.body.classList.toggle('light-mode', light);
+      sunIcon.style.display = light ? 'none' : 'block';
+      moonIcon.style.display = light ? 'block' : 'none';
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    }
+    applyTheme(localStorage.getItem('theme') === 'light');
+    toggle.addEventListener('click', () => applyTheme(!document.body.classList.contains('light-mode')));
+
+    // ── HIRE ME BANNER ──
+    const banner = document.getElementById('hireBanner');
+    const closeBtn = document.getElementById('hireBannerClose');
+    if (sessionStorage.getItem('bannerClosed')) banner.style.display = 'none';
+    closeBtn.addEventListener('click', () => {
+      banner.style.opacity = '0'; banner.style.transform = 'translateY(-100%)';
+      setTimeout(() => { banner.style.display = 'none'; }, 350);
+      sessionStorage.setItem('bannerClosed', '1');
+    });
+
+    // ── VISITOR COUNTER ──
+    fetch('https://api.counterapi.dev/v1/portfoliosukant-visits/visits/up')
+      .then(r => r.json())
+      .then(d => {
+        const el = document.getElementById('visitorCount');
+        if (el && d.count) el.textContent = d.count.toLocaleString();
+      }).catch(() => {});
+  </script>
 </body>
 
 </html>
