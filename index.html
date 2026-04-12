@@ -65,6 +65,16 @@
 
 <body>
 
+  <!-- ========== PRELOADER ========== -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="preloader-logo">SR<span>.</span></div>
+      <div class="preloader-track"><div class="preloader-fill" id="preloaderFill"></div></div>
+      <p class="preloader-label" id="preloaderLabel">Loading Portfolio...</p>
+    </div>
+  </div>
+  <!-- ========== END PRELOADER ========== -->
+
   <!-- ========== HIRE ME BANNER ========== -->
   <div id="hireBanner" class="hire-banner">
     <span class="hire-banner-dot"></span>
@@ -79,16 +89,20 @@
     <div class="nav-container">
       <a href="#home" class="nav-logo">SR<span class="dot">.</span></a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="nav-link active">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#tools" class="nav-link">Tools</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#certificates" class="nav-link">Certificates</a></li>
-        <li><a href="#resume" class="nav-link">Resume</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#home" class="nav-link active" data-key="nav-home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-key="nav-about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-key="nav-skills">Skills</a></li>
+        <li><a href="#tools" class="nav-link" data-key="nav-tools">Tools</a></li>
+        <li><a href="#projects" class="nav-link" data-key="nav-projects">Projects</a></li>
+        <li><a href="#certificates" class="nav-link" data-key="nav-certs">Certificates</a></li>
+        <li><a href="#resume" class="nav-link" data-key="nav-resume">Resume</a></li>
+        <li><a href="#education" class="nav-link" data-key="nav-edu">Education</a></li>
+        <li><a href="#contact" class="nav-link" data-key="nav-contact">Contact</a></li>
       </ul>
+      <!-- Language Toggle -->
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" title="Switch to Hindi">
+        <span id="langLabel">HI</span>
+      </button>
       <!-- Dark/Light Toggle -->
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
         <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1197,7 +1211,112 @@
         const el = document.getElementById('visitorCount');
         if (el && d.count) el.textContent = d.count.toLocaleString();
       }).catch(() => {});
+
+    // ── PRELOADER ──
+    const preloader = document.getElementById('preloader');
+    const fillBar   = document.getElementById('preloaderFill');
+    const plLabel   = document.getElementById('preloaderLabel');
+    let progress = 0;
+    const messages = ['Loading Portfolio...','Setting up Skills...','Almost Ready...','Welcome!'];
+    let msgIdx = 0;
+    const ticker = setInterval(() => {
+      progress = Math.min(progress + Math.random() * 18, 100);
+      fillBar.style.width = progress + '%';
+      if (progress > 33 && msgIdx < 1) { plLabel.textContent = messages[++msgIdx]; }
+      if (progress > 66 && msgIdx < 2) { plLabel.textContent = messages[++msgIdx]; }
+      if (progress >= 99) {
+        clearInterval(ticker);
+        fillBar.style.width = '100%';
+        plLabel.textContent = messages[3];
+        setTimeout(() => { preloader.classList.add('preloader-hide'); }, 400);
+        setTimeout(() => { preloader.style.display = 'none'; }, 900);
+      }
+    }, 80);
+    window.addEventListener('load', () => {
+      clearInterval(ticker); fillBar.style.width = '100%'; plLabel.textContent = 'Welcome!';
+      setTimeout(() => { preloader.classList.add('preloader-hide'); }, 300);
+      setTimeout(() => { preloader.style.display = 'none'; }, 800);
+    });
+
+    // ── LANGUAGE TOGGLE (EN / HI) ──
+    const translations = {
+      en: {
+        'nav-home':'Home','nav-about':'About','nav-skills':'Skills','nav-tools':'Tools',
+        'nav-projects':'Projects','nav-certs':'Certificates','nav-resume':'Resume',
+        'nav-edu':'Education','nav-contact':'Contact',
+        'hero-greeting':'👋 Hello, I\'m',
+        'hero-quote':'"Turning data into actionable insights"',
+        'hire-text':'🚀 Available for Internship — Aspiring Data Analyst open to opportunities in Delhi & Remote',
+        'hire-btn':'Hire Me',
+        'status-badge':'Open to Opportunities',
+        'about-label':'Who I Am','about-title':'About Me',
+        'skills-label':'My Technical Arsenal','skills-title':'Data Analyst Tools',
+        'projects-label':"What I've Built",'projects-title':'My Projects',
+        'contact-label':'Get In Touch','contact-title':'Contact Me',
+        'contact-sub':'Let\'s Work Together',
+        'contact-text':"I'm currently open to internship opportunities and collaborative data analytics projects. Feel free to reach out!",
+        'lang-tip':'Switch to Hindi'
+      },
+      hi: {
+        'nav-home':'होम','nav-about':'परिचय','nav-skills':'कौशल','nav-tools':'टूल्स',
+        'nav-projects':'प्रोजेक्ट','nav-certs':'सर्टिफिकेट','nav-resume':'रेज़ुमे',
+        'nav-edu':'शिक्षा','nav-contact':'संपर्क',
+        'hero-greeting':'👋 नमस्ते, मैं हूँ',
+        'hero-quote':'"डेटा को उपयोगी जानकारी में बदलना"',
+        'hire-text':'🚀 इंटर्नशिप के लिए उपलब्ध — दिल्ली और रिमोट अवसरों के लिए तैयार',
+        'hire-btn':'संपर्क करें',
+        'status-badge':'अवसरों के लिए तैयार',
+        'about-label':'मेरे बारे में','about-title':'परिचय',
+        'skills-label':'मेरे तकनीकी हुनर','skills-title':'डेटा एनालिस्ट टूल्स',
+        'projects-label':'मेरे काम','projects-title':'मेरे प्रोजेक्ट',
+        'contact-label':'संपर्क करें','contact-title':'संपर्क',
+        'contact-sub':'मिलकर काम करें',
+        'contact-text':'मैं इंटर्नशिप और डेटा एनालिटिक्स प्रोजेक्ट के लिए उपलब्ध हूँ। बेझिझक संपर्क करें!',
+        'lang-tip':'Switch to English'
+      }
+    };
+    let currentLang = localStorage.getItem('lang') || 'en';
+    const langBtn   = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+    function applyLang(lang) {
+      const t = translations[lang];
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      langLabel.textContent = lang === 'en' ? 'HI' : 'EN';
+      langBtn.title = t['lang-tip'];
+      // Nav links
+      document.querySelectorAll('[data-key]').forEach(el => { if (t[el.dataset.key]) el.textContent = t[el.dataset.key]; });
+      // Hero
+      const hg = document.querySelector('.hero-greeting'); if (hg) hg.textContent = t['hero-greeting'];
+      const hq = document.querySelector('.hero-subtitle-static div:last-child'); if (hq) hq.innerHTML = '<em>' + t['hero-quote'] + '</em>';
+      // Status badge (text node)
+      const sb = document.querySelector('.status-badge'); if (sb) { sb.childNodes.forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) n.textContent = ' ' + t['status-badge']; }); }
+      // Sections
+      const sl = (sel) => document.querySelector(sel);
+      if (sl('#about .section-label'))    sl('#about .section-label').textContent    = t['about-label'];
+      if (sl('#about .section-title'))    sl('#about .section-title').innerHTML      = t['about-title'].replace('Me','<span class="accent">Me</span>').replace('परिचय','<span class="accent">परिचय</span>');
+      if (sl('#skills .section-label'))   sl('#skills .section-label').textContent   = t['skills-label'];
+      if (sl('#projects .section-label')) sl('#projects .section-label').textContent = t['projects-label'];
+      if (sl('#contact .section-label'))  sl('#contact .section-label').textContent  = t['contact-label'];
+      if (sl('.contact-subtitle'))        sl('.contact-subtitle').textContent        = t['contact-sub'];
+      if (sl('.contact-text'))            sl('.contact-text').textContent            = t['contact-text'];
+      // Banner
+      const bannerSpan = document.querySelector('#hireBanner > span:nth-child(2)'); if (bannerSpan) bannerSpan.innerHTML = t['hire-text'];
+      const bannerBtn  = document.querySelector('.hire-banner-btn'); if (bannerBtn) bannerBtn.textContent = t['hire-btn'];
+    }
+    applyLang(currentLang);
+    langBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'hi' : 'en'));
   </script>
+  <!-- ========== WHATSAPP BUTTON ========== -->
+  <!-- ⚠️ Replace 91XXXXXXXXXX with your actual WhatsApp number -->
+  <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Sukant!%20I%20saw%20your%20portfolio%20and%20wanted%20to%20connect." 
+     class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+  <!-- ========== END WHATSAPP BUTTON ========== -->
+
 </body>
 
 </html>
