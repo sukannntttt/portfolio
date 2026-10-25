@@ -346,7 +346,7 @@ document.querySelectorAll(".project-card, .cert-card").forEach(card => {
 
 
 // ─── CHATBOT ────────────────────────────────────────────────
-(function initChatbot() {
+document.addEventListener('DOMContentLoaded', () => {
   const btn = document.getElementById('chatBtn');
   const container = document.getElementById('chatContainer');
   const closeBtn = document.getElementById('chatClose');
@@ -472,4 +472,4 @@ document.querySelectorAll(".project-card, .cert-card").forEach(card => {
     input.style.height = 'auto';
     input.style.height = Math.min(input.scrollHeight, 100) + 'px';
   });
-})();
+});
