@@ -1061,7 +1061,15 @@ ul { list-style: none; }
 .resume-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .resume-tag { padding: 6px 12px; font-size: 0.85rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 100px; color: var(--text-muted); }
 
+/* PDF Viewer */
+.resume-pdf-wrap { border-radius: var(--radius-xl); overflow: hidden; margin-bottom: 2rem; }
+.resume-iframe { width: 100%; height: 600px; border: none; background: var(--surface-light); }
+.resume-pdf-note { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem; }
+.resume-pdf-note a { color: var(--accent); text-decoration: none; }
+.resume-pdf-note a:hover { text-decoration: underline; }
+
 @media (max-width: 768px) {
+  .resume-iframe { height: 450px; }
   .resume-grid { grid-template-columns: 1fr; }
 }
 
