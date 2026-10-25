@@ -344,3 +344,132 @@ document.querySelectorAll(".project-card, .cert-card").forEach(card => {
   });
 });
 
+
+// ─── CHATBOT ────────────────────────────────────────────────
+(function initChatbot() {
+  const btn = document.getElementById('chatBtn');
+  const container = document.getElementById('chatContainer');
+  const closeBtn = document.getElementById('chatClose');
+  const messagesEl = document.getElementById('chatMessages');
+  const input = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('chatSend');
+
+  if (!btn || !container) return;
+
+  let isOpen = false;
+  let isLoading = false;
+  let history = [];
+
+  function getTime() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function scrollToBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function addMessage(role, text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `message ${role}-message`;
+
+    const avatar = document.createElement('div');
+    avatar.className = 'message-avatar';
+    avatar.textContent = role === 'user' ? 'Y' : 'AI';
+
+    const content = document.createElement('div');
+    content.className = 'message-content';
+    content.textContent = text;
+
+    msgDiv.appendChild(avatar);
+    msgDiv.appendChild(content);
+    messagesEl.appendChild(msgDiv);
+    scrollToBottom();
+    return msgDiv;
+  }
+
+  function showTyping() {
+    const div = document.createElement('div');
+    div.className = 'message ai-message';
+    div.id = 'typingMsg';
+    div.innerHTML = `
+      <div class="message-avatar">AI</div>
+      <div class="message-content">
+        <div class="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>`;
+    messagesEl.appendChild(div);
+    scrollToBottom();
+  }
+
+  function removeTyping() {
+    const el = document.getElementById('typingMsg');
+    if (el) el.remove();
+  }
+
+  function openChat() {
+    isOpen = true;
+    container.classList.add('open');
+    setTimeout(() => input.focus(), 300);
+  }
+
+  function closeChat() {
+    isOpen = false;
+    container.classList.remove('open');
+  }
+
+  async function sendMessage() {
+    const text = input.value.trim();
+    if (!text || isLoading) return;
+
+    input.value = '';
+    input.style.height = 'auto';
+    isLoading = true;
+    sendBtn.disabled = true;
+
+    addMessage('user', text);
+    history.push({ role: 'user', content: text });
+    showTyping();
+
+    try {
+      const res = await fetch('/.netlify/functions/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text })
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.reply) {
+        removeTyping();
+        addMessage('ai', data.reply);
+        history.push({ role: 'assistant', content: data.reply });
+      } else {
+        removeTyping();
+        addMessage('ai', 'Sorry, I\'m having trouble connecting. Please try again later.');
+      }
+    } catch (err) {
+      removeTyping();
+      addMessage('ai', 'Network error. Please check your connection and try again.');
+    } finally {
+      isLoading = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+
+  btn.addEventListener('click', () => isOpen ? closeChat() : openChat());
+  closeBtn.addEventListener('click', closeChat);
+  sendBtn.addEventListener('click', sendMessage);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+
+  // Auto-grow textarea
+  input.addEventListener('input', () => {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 100) + 'px';
+  });
+})();
