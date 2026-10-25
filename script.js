@@ -113,13 +113,59 @@
   const form = document.getElementById("contactForm");
   const success = document.getElementById("formSuccess");
   const submitBtn = document.getElementById("submitFormBtn");
+  const csrfToken = document.getElementById("csrfToken");
+
+  // Generate a simple CSRF token (in production, use a server-side token)
+  function generateToken() {
+    return Math.random().toString(36).substring(2) + Date.now().toString(36);
+  }
+
+  // Set CSRF token on form load
+  csrfToken.value = generateToken();
+  sessionStorage.setItem("csrfToken", csrfToken.value);
+
+  // Sanitize input to prevent XSS
+  function sanitize(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Validate email format
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
 
   form.addEventListener("submit", async e => {
     e.preventDefault();
+
     const name = document.getElementById("formName").value.trim();
     const email = document.getElementById("formEmail").value.trim();
+    const subject = document.getElementById("formSubject").value.trim();
     const message = document.getElementById("formMessage").value.trim();
-    if (!name || !email || !message) return highlight(form);
+
+    // Client-side validation
+    if (!name || !email || !message) {
+      return highlight(form);
+    }
+
+    if (!isValidEmail(email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    // Verify CSRF token
+    const storedToken = sessionStorage.getItem("csrfToken");
+    if (!storedToken || csrfToken.value !== storedToken) {
+      alert("Security check failed. Please refresh the page and try again.");
+      return;
+    }
+
+    // Sanitize inputs before sending
+    const safeName = sanitize(name);
+    const safeEmail = sanitize(email);
+    const safeSubject = sanitize(subject);
+    const safeMessage = sanitize(message);
 
     submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-dasharray="31.4 31.4"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="1s" repeatCount="indefinite"/></circle></svg> Sending...`;
     submitBtn.disabled = true;
@@ -135,12 +181,15 @@
         submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Sent!`;
         success.classList.add("visible");
         form.reset();
+        // Generate new CSRF token for next submission
+        csrfToken.value = generateToken();
+        sessionStorage.setItem("csrfToken", csrfToken.value);
       } else {
         throw new Error("Failed");
       }
     } catch (err) {
       submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Error`;
-      alert("Failed to send message. Please try hitting my email directly.");
+      alert("Failed to send message. Please try again or email me directly.");
     }
 
     setTimeout(() => {

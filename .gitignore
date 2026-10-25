@@ -7,10 +7,29 @@ desktop.ini
 .vscode/
 .idea/
 
-# Node (if dev server used locally)
+# Node
 node_modules/
 npm-debug.log*
 
 # Env files
 .env
-*.env.local
+.env.*
+!env.example
+
+# API key test files
+test_openrouter.js
+test_*.js
+
+# Secrets
+*.pem
+*.key
+*.p12
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local dev config
+.local
