@@ -1,6 +1,6 @@
 // netlify/functions/chat.js
 // Security: rate limiting, origin validation, input sanitization
-// API key stored in Netlify environment variable: GROQ_API_KEY
+// API key stored in Netlify environment variable: OPENROUTER_API_KEY
 
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
 const RATE_LIMIT_MAX = 10; // max requests per window per IP
@@ -127,7 +127,7 @@ exports.handler = async (event) => {
     };
   }
 
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
     return {
       statusCode: 500,
@@ -149,7 +149,7 @@ About Sukant Rai:
 - Contact: sukantrai826@gmail.com | GitHub: github.com/sukannntttt | LinkedIn: linkedin.com/in/sukantrai`;
 
   try {
-    const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    const groqRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${apiKey}`,
