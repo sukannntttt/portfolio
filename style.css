@@ -1286,6 +1286,6 @@ body.light-mode .lang-toggle { background: rgba(0,0,0,0.06); border-color: rgba(
 #chatSend:disabled { opacity: 0.5; cursor: not-allowed; }
 
 @media (max-width: 480px) {
-  .chat-container { width: calc(100vw - 24px); right: 12px; bottom: 90px; max-height: 60vh; }
-  .chat-btn { right: 16px; bottom: 16px; }
+  .chat-container { width: calc(100vw - 24px); right: 12px; bottom: 150px; max-height: 60vh; }
+  .chat-btn { right: 16px; bottom: 90px; }
 }
