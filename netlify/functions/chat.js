@@ -12,8 +12,9 @@ const CONFIG = {
   maxMessageLength: parseInt(process.env.MAX_MESSAGE_LENGTH) || 500,
   minMessageLength: 1,
 
-  // Allowed origins (configurable)
-  allowedOrigins: (process.env.ALLOWED_ORIGINS || "https://portfoliosukant.netlify.app").split(","),
+  // Allowed origins (configurable via ALLOWED_ORIGINS env var)
+  // Defaults include the production domain and local dev ports
+  allowedOrigins: (process.env.ALLOWED_ORIGINS || "https://portfoliosukant.netlify.app,https://sukantrai.com,http://localhost:3000,http://localhost:8000").split(",").map(o => o.trim()),
 
   // API settings
   maxTokens: 500,
