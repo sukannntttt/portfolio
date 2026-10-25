@@ -1211,7 +1211,7 @@ body.light-mode .lang-toggle { background: rgba(0,0,0,0.06); border-color: rgba(
 
 /* ─── CHATBOT ─── */
 .chat-btn {
-  position: fixed; bottom: 88px; right: 28px; z-index: 900;
+  position: fixed; bottom: 152px; right: 28px; z-index: 900;
   width: 52px; height: 52px; border-radius: 50%;
   background: #3B82F6; border: none; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
