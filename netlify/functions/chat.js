@@ -1,18 +1,28 @@
 // netlify/functions/chat.js
-// Security: rate limiting, origin validation, input sanitization
-// API key stored in Netlify environment variable: OPENROUTER_API_KEY
+// Security hardened: configurable rate limits, strict input validation, error handling
+// Environment variables required: OPENROUTER_API_KEY
+// Optional: RATE_LIMIT_WINDOW_MS, RATE_LIMIT_MAX_REQS, MAX_MESSAGE_LENGTH
 
-const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
-const RATE_LIMIT_MAX = 10; // max requests per window per IP
-const MAX_MESSAGE_LENGTH = 500;
-const MAX_HISTORY = 10;
-const ALLOWED_ORIGINS = [
-  "https://portfoliosukant.netlify.app",
-  "https://sukantrai.com",
-];
+const CONFIG = {
+  // Rate limiting (configurable via env vars)
+  rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 60000, // 1 minute default
+  rateLimitMaxReqs: parseInt(process.env.RATE_LIMIT_MAX_REQS) || 10, // 10 requests default
 
-// In-memory rate limit store (resets on deploy)
+  // Input validation
+  maxMessageLength: parseInt(process.env.MAX_MESSAGE_LENGTH) || 500,
+  minMessageLength: 1,
+
+  // Allowed origins (configurable)
+  allowedOrigins: (process.env.ALLOWED_ORIGINS || "https://portfoliosukant.netlify.app").split(","),
+
+  // API settings
+  maxTokens: 500,
+  temperature: 0.7,
+};
+
+// In-memory stores (resets on deploy)
 const rateLimitStore = new Map();
+const requestLog = []; // For debugging, cleared on deploy
 
 function getIP(event) {
   const forwarded = event.headers["x-forwarded-for"];
@@ -23,21 +33,25 @@ function getIP(event) {
 function checkRateLimit(ip) {
   const now = Date.now();
   const record = rateLimitStore.get(ip);
-  if (!record) {
+
+  if (!record || (now - record.start > CONFIG.rateLimitWindowMs)) {
     rateLimitStore.set(ip, { count: 1, start: now });
-    return true;
+    return { allowed: true, remaining: CONFIG.rateLimitMaxReqs - 1 };
   }
-  if (now - record.start > RATE_LIMIT_WINDOW) {
-    rateLimitStore.set(ip, { count: 1, start: now });
-    return true;
-  }
+
   record.count++;
-  if (record.count > RATE_LIMIT_MAX) return false;
-  return true;
+  const remaining = CONFIG.rateLimitMaxReqs - record.count;
+
+  if (remaining < 0) {
+    return { allowed: false, remaining: 0 };
+  }
+
+  return { allowed: true, remaining };
 }
 
 function sanitize(str) {
   if (typeof str !== "string") return "";
+  // Escape HTML entities to prevent XSS
   return str
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -46,10 +60,39 @@ function sanitize(str) {
     .replace(/'/g, "&#x27;");
 }
 
-function isValidOrigin(event, allowedOrigins) {
-  const origin = event.headers.origin || "";
-  if (!origin) return true; // local development
-  return allowedOrigins.includes(origin);
+function validateInput(body) {
+  const errors = [];
+
+  if (!body || typeof body !== "object") {
+    errors.push("Invalid request format");
+    return errors;
+  }
+
+  const message = body.message;
+
+  if (typeof message !== "string") {
+    errors.push("Message must be a string");
+  } else if (message.trim().length < CONFIG.minMessageLength) {
+    errors.push(`Message must be at least ${CONFIG.minMessageLength} character(s)`);
+  } else if (message.length > CONFIG.maxMessageLength) {
+    errors.push(`Message must be under ${CONFIG.maxMessageLength} characters`);
+  }
+
+  return errors;
+}
+
+function logRequest(ip, status, message) {
+  requestLog.push({
+    timestamp: new Date().toISOString(),
+    ip,
+    status,
+    message: message.length > 50 ? message.substring(0, 50) + "..." : message,
+  });
+
+  // Keep only last 100 logs
+  if (requestLog.length > 100) {
+    requestLog.shift();
+  }
 }
 
 exports.handler = async (event) => {
@@ -61,6 +104,8 @@ exports.handler = async (event) => {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Cache-Control": "no-store",
+    "X-RateLimit-Limit": CONFIG.rateLimitMaxReqs.toString(),
+    "X-RateLimit-Window": `${CONFIG.rateLimitWindowMs}ms`,
   };
 
   if (isCORS) {
@@ -80,7 +125,9 @@ exports.handler = async (event) => {
   }
 
   // Origin validation
-  if (!isValidOrigin(event, ALLOWED_ORIGINS)) {
+  const origin = event.headers.origin || "";
+  if (origin && !CONFIG.allowedOrigins.includes(origin)) {
+    logRequest(getIP(event), 403, "Forbidden origin");
     return {
       statusCode: 403,
       headers: baseHeaders,
@@ -90,11 +137,20 @@ exports.handler = async (event) => {
 
   // Rate limiting by IP
   const ip = getIP(event);
-  if (!checkRateLimit(ip)) {
+  const rateLimitResult = checkRateLimit(ip);
+
+  if (!rateLimitResult.allowed) {
+    logRequest(ip, 429, "Rate limit exceeded");
     return {
       statusCode: 429,
-      headers: baseHeaders,
-      body: JSON.stringify({ error: "Too many requests. Please wait a moment." }),
+      headers: {
+        ...baseHeaders,
+        "Retry-After": Math.ceil(CONFIG.rateLimitWindowMs / 1000).toString(),
+      },
+      body: JSON.stringify({
+        error: "Too many requests. Please wait a moment.",
+        retryAfter: Math.ceil(CONFIG.rateLimitWindowMs / 1000)
+      }),
     };
   }
 
@@ -103,6 +159,7 @@ exports.handler = async (event) => {
   try {
     body = JSON.parse(event.body);
   } catch {
+    logRequest(ip, 400, "Invalid JSON");
     return {
       statusCode: 400,
       headers: baseHeaders,
@@ -110,25 +167,20 @@ exports.handler = async (event) => {
     };
   }
 
-  const message = body.message;
-  if (typeof message !== "string" || message.trim().length === 0) {
+  // Validate input against schema
+  const validationErrors = validateInput(body);
+  if (validationErrors.length > 0) {
+    logRequest(ip, 400, `Validation failed: ${validationErrors.join(", ")}`);
     return {
       statusCode: 400,
       headers: baseHeaders,
-      body: JSON.stringify({ error: "Message is required" }),
-    };
-  }
-
-  if (message.length > MAX_MESSAGE_LENGTH) {
-    return {
-      statusCode: 400,
-      headers: baseHeaders,
-      body: JSON.stringify({ error: `Message must be under ${MAX_MESSAGE_LENGTH} characters` }),
+      body: JSON.stringify({ error: validationErrors[0] }),
     };
   }
 
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
+    logRequest(ip, 500, "API key not configured");
     return {
       statusCode: 500,
       headers: baseHeaders,
@@ -149,32 +201,58 @@ About Sukant Rai:
 - Contact: sukantrai826@gmail.com | GitHub: github.com/sukannntttt | LinkedIn: linkedin.com/in/sukantrai`;
 
   try {
-    const groqRes = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "HTTP-Referer": origin || "https://portfoliosukant.netlify.app",
+        "X-Title": "Sukant Rai Portfolio",
       },
       body: JSON.stringify({
         model: "meta-llama/llama-3.1-8b-instruct",
         messages: [
           { role: "system", content: systemPrompt },
-          { role: "user", content: sanitize(message) },
+          { role: "user", content: sanitize(body.message) },
         ],
-        max_tokens: 500,
-        temperature: 0.7,
+        max_tokens: CONFIG.maxTokens,
+        temperature: CONFIG.temperature,
       }),
     });
 
-    const data = await groqRes.json();
-    const content = data.choices?.[0]?.message?.content || "Sorry, I couldn't generate a response.";
+    const data = await response.json();
 
+    if (!response.ok) {
+      logRequest(ip, response.status, `API error: ${data.error?.message || "Unknown"}`);
+      return {
+        statusCode: response.status,
+        headers: baseHeaders,
+        body: JSON.stringify({ error: "Service temporarily unavailable" }),
+      };
+    }
+
+    const content = data.choices?.[0]?.message?.content;
+
+    if (!content) {
+      logRequest(ip, 500, "Empty response from API");
+      return {
+        statusCode: 500,
+        headers: baseHeaders,
+        body: JSON.stringify({ error: "Service temporarily unavailable" }),
+      };
+    }
+
+    logRequest(ip, 200, "Success");
     return {
       statusCode: 200,
-      headers: baseHeaders,
+      headers: {
+        ...baseHeaders,
+        "X-RateLimit-Remaining": rateLimitResult.remaining.toString(),
+      },
       body: JSON.stringify({ reply: content }),
     };
   } catch (err) {
+    logRequest(ip, 502, `Network error: ${err.message}`);
     return {
       statusCode: 502,
       headers: baseHeaders,
