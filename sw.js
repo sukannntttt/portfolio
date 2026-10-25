@@ -38,7 +38,7 @@ self.addEventListener('fetch', event => {
 
   // Skip non-GET and cross-origin API calls
   if (request.method !== 'GET') return;
-  if (url.host.includes('counterapi') || url.host.includes('formspree') || url.host.includes('openai')) return;
+  if (url.host.includes('counterapi') || url.host.includes('formspree') ) return;
 
   if (request.destination === 'document') {
     // Network-first for HTML pages
