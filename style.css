@@ -1281,6 +1281,34 @@ ul { list-style: none; }
   .resume-grid { grid-template-columns: 1fr; }
 }
 
+/* ──────────────────── CHATBOT PRIVACY NOTICE ──────────────────── */
+.chat-privacy-notice {
+  display: none;
+  position: fixed;
+  bottom: 150px;
+  left: 28px;
+  max-width: 320px;
+  padding: 14px 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  z-index: 901;
+  box-shadow: var(--shadow-lg);
+}
+.chat-privacy-notice.visible { display: block; }
+
+@media (max-width: 480px) {
+  .chat-privacy-notice {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    bottom: 140px;
+  }
+}
+
 /* Animations (minimal) */
 @keyframes floatDoc {
   0%, 100% { transform: translateY(0); }

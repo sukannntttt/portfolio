@@ -327,6 +327,7 @@ function applyGrayscaleCanvas(imgEl) {
   const saveBtn = document.getElementById('cookieSave');
   const analyticsCheckbox = document.getElementById('analyticsCookies');
   const marketingCheckbox = document.getElementById('marketingCookies');
+  const reopenLink = document.getElementById('cookieReopenLink');
 
   if (!banner) return;
 
@@ -386,6 +387,14 @@ function applyGrayscaleCanvas(imgEl) {
     }
   });
 
+  // Reopen preferences from footer link
+  reopenLink?.addEventListener('click', e => {
+    e.preventDefault();
+    localStorage.removeItem('cookieConsent');
+    banner.style.display = 'block';
+    modal.style.display = 'none';
+  });
+
   function saveConsent(data) {
     localStorage.setItem('cookieConsent', JSON.stringify(data));
     applyConsent(data);
@@ -393,14 +402,14 @@ function applyGrayscaleCanvas(imgEl) {
   }
 
   function applyConsent(data) {
-    // Apply analytics cookies consent
+    // Apply analytics cookies consent (placeholder - no active analytics)
     if (data.analytics) {
       enableAnalytics();
     } else {
       disableAnalytics();
     }
 
-    // Apply marketing cookies consent
+    // Apply marketing cookies consent (no marketing cookies used)
     if (data.marketing) {
       enableMarketing();
     } else {
@@ -410,20 +419,21 @@ function applyGrayscaleCanvas(imgEl) {
 
   function enableAnalytics() {
     // Placeholder for analytics initialization (e.g., Google Analytics)
-    console.log('Analytics cookies enabled');
+    // No active analytics integration currently
+    console.log('Analytics consent granted (no active analytics)');
   }
 
   function disableAnalytics() {
-    console.log('Analytics cookies disabled');
+    console.log('Analytics consent declined');
   }
 
   function enableMarketing() {
-    // Placeholder for marketing cookies
-    console.log('Marketing cookies enabled');
+    // No marketing cookies currently used
+    console.log('Marketing consent granted (no marketing cookies)');
   }
 
   function disableMarketing() {
-    console.log('Marketing cookies disabled');
+    console.log('Marketing consent declined');
   }
 })();
 
@@ -471,6 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const messagesEl = document.getElementById('chatMessages');
   const input = document.getElementById('chatInput');
   const sendBtn = document.getElementById('chatSend');
+  const privacyNotice = document.getElementById('chatPrivacyNotice');
 
   if (!btn || !container) return;
 
@@ -530,6 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openChat() {
     isOpen = true;
     container.classList.add('open');
+    privacyNotice?.classList.remove('visible');
     setTimeout(() => input.focus(), 300);
   }
 
@@ -578,7 +590,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  btn.addEventListener('click', () => isOpen ? closeChat() : openChat());
+  btn.addEventListener('click', () => {
+    if (isOpen) {
+      closeChat();
+    } else {
+      // Show privacy notice on first open
+      if (privacyNotice && !sessionStorage.getItem('chatNoticeSeen')) {
+        privacyNotice.classList.add('visible');
+        sessionStorage.setItem('chatNoticeSeen', '1');
+        setTimeout(() => privacyNotice.classList.remove('visible'), 12000);
+      }
+      openChat();
+    }
+  });
   closeBtn.addEventListener('click', closeChat);
   sendBtn.addEventListener('click', sendMessage);
   input.addEventListener('keydown', e => {

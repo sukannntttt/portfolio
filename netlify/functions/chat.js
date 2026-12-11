@@ -1,12 +1,16 @@
 // netlify/functions/chat.js
-// Security hardened: configurable rate limits, strict input validation, error handling
+// Security hardened: dual-layer rate limiting, strict input validation, error handling, prompt injection protection
 // Environment variables required: OPENROUTER_API_KEY
-// Optional: RATE_LIMIT_WINDOW_MS, RATE_LIMIT_MAX_REQS, MAX_MESSAGE_LENGTH
+// Optional: RATE_LIMIT_WINDOW_MS, RATE_LIMIT_MAX_REQS, SESSION_RATE_LIMIT_MAX, MAX_MESSAGE_LENGTH
 
 const CONFIG = {
-  // Rate limiting (configurable via env vars)
+  // IP-based rate limiting (configurable via env vars)
   rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 60000, // 1 minute default
   rateLimitMaxReqs: parseInt(process.env.RATE_LIMIT_MAX_REQS) || 10, // 10 requests default
+
+  // Session-based rate limiting (per browser session)
+  sessionRateLimitWindowMs: parseInt(process.env.SESSION_RATE_LIMIT_WINDOW_MS) || 300000, // 5 minutes
+  sessionRateLimitMaxReqs: parseInt(process.env.SESSION_RATE_LIMIT_MAX_REQS) || 5, // 5 requests per session window
 
   // Input validation
   maxMessageLength: parseInt(process.env.MAX_MESSAGE_LENGTH) || 500,
@@ -21,14 +25,23 @@ const CONFIG = {
   temperature: 0.7,
 };
 
-// In-memory stores (resets on deploy)
+// In-memory stores (reset on deploy)
 const rateLimitStore = new Map();
+const sessionRateLimitStore = new Map(); // keyed by sessionId
 const requestLog = []; // For debugging, cleared on deploy
 
 function getIP(event) {
   const forwarded = event.headers["x-forwarded-for"];
   if (forwarded) return forwarded.split(",")[0].trim();
   return event.headers["x-real-ip"] || "unknown";
+}
+
+function getSessionId(event) {
+  // Try to get session ID from custom header (set by frontend)
+  const sessionId = event.headers["x-session-id"] || event.headers["x-client-session-id"];
+  if (sessionId) return sessionId.trim();
+  // Fallback to IP if no session ID (less ideal but works)
+  return `ip:${getIP(event)}`;
 }
 
 function checkRateLimit(ip) {
@@ -50,6 +63,25 @@ function checkRateLimit(ip) {
   return { allowed: true, remaining };
 }
 
+function checkSessionRateLimit(sessionId) {
+  const now = Date.now();
+  const record = sessionRateLimitStore.get(sessionId);
+
+  if (!record || (now - record.start > CONFIG.sessionRateLimitWindowMs)) {
+    sessionRateLimitStore.set(sessionId, { count: 1, start: now });
+    return { allowed: true, remaining: CONFIG.sessionRateLimitMaxReqs - 1 };
+  }
+
+  record.count++;
+  const remaining = CONFIG.sessionRateLimitMaxReqs - record.count;
+
+  if (remaining < 0) {
+    return { allowed: false, remaining: 0 };
+  }
+
+  return { allowed: true, remaining };
+}
+
 function sanitize(str) {
   if (typeof str !== "string") return "";
   // Escape HTML entities to prevent XSS
@@ -59,6 +91,20 @@ function sanitize(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#x27;");
+}
+
+function sanitizeForPrompt(str) {
+  if (typeof str !== "string") return "";
+  // Additional sanitization for prompt injection protection
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;")
+    .replace(/`/g, "&#x60;")
+    .replace(/\$\{/g, "&#36;{")  // Prevent template literal injection
+    .replace(/\\/g, "&#92;");   // Escape backslashes
 }
 
 function validateInput(body) {
@@ -77,6 +123,25 @@ function validateInput(body) {
     errors.push(`Message must be at least ${CONFIG.minMessageLength} character(s)`);
   } else if (message.length > CONFIG.maxMessageLength) {
     errors.push(`Message must be under ${CONFIG.maxMessageLength} characters`);
+  }
+
+  // Basic prompt injection detection (layered protection)
+  const suspiciousPatterns = [
+    /ignore\s+(previous|above|all)\s+(instructions|prompts|rules)/i,
+    /system\s*:\s*you\s+are\s+now/i,
+    /pretend\s+to\s+be/i,
+    /act\s+as\s+(if\s+)?(you\s+are\s+)?/i,
+    /forget\s+(everything|all|previous)/i,
+    /new\s+(instructions|rules|persona)/i,
+    /override\s+(safety|guidelines|instructions)/i,
+  ];
+
+  for (const pattern of suspiciousPatterns) {
+    if (pattern.test(message)) {
+      // Log but don't block - defense in depth
+      console.warn(`[WARN] Potential prompt injection attempt detected: ${pattern}`);
+      break;
+    }
   }
 
   return errors;
@@ -136,21 +201,32 @@ exports.handler = async (event) => {
     };
   }
 
-  // Rate limiting by IP
+  // IP-based rate limiting
   const ip = getIP(event);
   const rateLimitResult = checkRateLimit(ip);
 
-  if (!rateLimitResult.allowed) {
-    logRequest(ip, 429, "Rate limit exceeded");
+  // Session-based rate limiting
+  const sessionId = getSessionId(event);
+  const sessionRateLimitResult = checkSessionRateLimit(sessionId);
+
+  // Check both limits
+  if (!rateLimitResult.allowed || !sessionRateLimitResult.allowed) {
+    const retryAfter = rateLimitResult.allowed
+      ? Math.ceil(CONFIG.sessionRateLimitWindowMs / 1000)
+      : Math.ceil(CONFIG.rateLimitWindowMs / 1000);
+
+    logRequest(ip, 429, `Rate limit exceeded (IP: ${!rateLimitResult.allowed}, Session: ${!sessionRateLimitResult.allowed})`);
     return {
       statusCode: 429,
       headers: {
         ...baseHeaders,
-        "Retry-After": Math.ceil(CONFIG.rateLimitWindowMs / 1000).toString(),
+        "Retry-After": retryAfter.toString(),
+        "X-RateLimit-Remaining": "0",
+        "X-RateLimit-Session-Remaining": sessionRateLimitResult.remaining.toString(),
       },
       body: JSON.stringify({
         error: "Too many requests. Please wait a moment.",
-        retryAfter: Math.ceil(CONFIG.rateLimitWindowMs / 1000)
+        retryAfter
       }),
     };
   }
@@ -214,7 +290,7 @@ About Sukant Rai:
         model: "meta-llama/llama-3.1-8b-instruct",
         messages: [
           { role: "system", content: systemPrompt },
-          { role: "user", content: sanitize(body.message) },
+          { role: "user", content: sanitizeForPrompt(body.message) },
         ],
         max_tokens: CONFIG.maxTokens,
         temperature: CONFIG.temperature,
@@ -249,6 +325,7 @@ About Sukant Rai:
       headers: {
         ...baseHeaders,
         "X-RateLimit-Remaining": rateLimitResult.remaining.toString(),
+        "X-RateLimit-Session-Remaining": sessionRateLimitResult.remaining.toString(),
       },
       body: JSON.stringify({ reply: content }),
     };
