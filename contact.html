@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us • Sukant Rai Portfolio</title>
+  <meta name="description" content="Contact Sukant Rai - Aspiring Data Analyst. Get in touch for internship opportunities, collaborations, or inquiries." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://portfoliosukant.netlify.app/contact.html" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#3B82F6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" style="display: none;">
+    <div class="cookie-content">
+      <p class="cookie-text">We use cookies to improve your experience. <a href="/privacy.html#cookies">Privacy Policy</a></p>
+      <div class="cookie-buttons">
+        <button class="btn btn-secondary cookie-btn" id="cookieReject">Reject All</button>
+        <button class="btn btn-primary cookie-btn" id="cookieAccept">Accept All</button>
+        <button class="btn btn-outline cookie-btn" id="cookieCustomize">Customize</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Customize Modal -->
+  <div class="cookie-modal" id="cookieModal" role="dialog" aria-label="Cookie preferences" style="display: none;">
+    <div class="cookie-modal-content">
+      <div class="cookie-modal-header">
+        <h3>Cookie Preferences</h3>
+        <button class="cookie-modal-close" id="cookieModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="cookie-modal-body">
+        <div class="cookie-category">
+          <h4>Essential Cookies <span class="cookie-badge required">Required</span></h4>
+          <p>Required for the website to function properly. Cannot be switched off.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" checked disabled />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Analytics Cookies</h4>
+          <p>Help us understand how visitors interact with the website.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="analyticsCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Marketing Cookies</h4>
+          <p>Used to deliver personalized advertisements.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="marketingCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="cookie-modal-footer">
+        <button class="btn btn-secondary" id="cookieSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html#home" class="nav-logo">SR<span class="dot">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home" class="nav-link" data-key="nav-home">Home</a></li>
+        <li><a href="index.html#about" class="nav-link" data-key="nav-about">About</a></li>
+        <li><a href="index.html#skills" class="nav-link" data-key="nav-skills">Skills</a></li>
+        <li><a href="index.html#tools" class="nav-link" data-key="nav-tools">Tools</a></li>
+        <li><a href="index.html#projects" class="nav-link" data-key="nav-projects">Projects</a></li>
+        <li><a href="index.html#certificates" class="nav-link" data-key="nav-certs">Certificates</a></li>
+        <li><a href="index.html#resume" class="nav-link" data-key="nav-resume">Resume</a></li>
+        <li><a href="index.html#education" class="nav-link" data-key="nav-edu">Education</a></li>
+        <li><a href="index.html#contact" class="nav-link" data-key="nav-contact">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" title="Switch to Hindi">
+        <span id="langLabel">HI</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="23"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hire Me Banner -->
+  <div id="hireBanner" class="hire-banner">
+    <span class="hire-banner-dot"></span>
+    <span><strong>Available for Internship</strong> - Aspiring Data Analyst open to opportunities in Delhi and Remote</span>
+    <a href="index.html#contact" class="hire-banner-btn">Hire Me</a>
+    <button class="hire-banner-close" id="hireBannerClose" aria-label="Close banner">&times;</button>
+  </div>
+
+  <!-- Main Content -->
+  <main style="padding-top: 100px;">
+    <section class="section" style="background: var(--bg-primary);">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 48px; text-align: left;">
+          <span class="section-label">Contact</span>
+          <h1 class="section-title" style="text-align: left; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px;">Contact Us</h1>
+          <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9rem;">Get in touch for internships, collaborations, or inquiries</p>
+        </div>
+
+        <div style="max-width: 900px; line-height: 1.8;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 48px;">
+            <div>
+              <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">Get In Touch</h2>
+              <p style="color: var(--text-secondary); margin-bottom: 32px;">
+                I'm currently open to internship opportunities and collaborative data analytics projects. Whether you have a question about my work, want to discuss a potential project, or just want to connect — feel free to reach out!
+              </p>
+
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px;">
+                <a href="mailto:sukantrai826@gmail.com" class="contact-link-item glass-card" style="text-decoration: none;">
+                  <div class="contact-link-icon" style="--link-color: #3B82F6;">
+                    <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-link-label">Email</span>
+                    <span class="contact-link-value">sukantrai826@gmail.com</span>
+                  </div>
+                </a>
+
+                <a href="https://github.com/sukannntttt" target="_blank" rel="noopener" class="contact-link-item glass-card" style="text-decoration: none;">
+                  <div class="contact-link-icon" style="--link-color: #6E5494;">
+                    <svg width="22" height="22" fill="none" stroke="#6E5494" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-link-label">GitHub</span>
+                    <span class="contact-link-value">github.com/sukannntttt</span>
+                  </div>
+                </a>
+
+                <a href="https://linkedin.com/in/sukantrai" target="_blank" rel="noopener" class="contact-link-item glass-card" style="text-decoration: none;">
+                  <div class="contact-link-icon" style="--link-color: #0A66C2;">
+                    <svg width="22" height="22" fill="none" stroke="#0A66C2" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-link-label">LinkedIn</span>
+                    <span class="contact-link-value">linkedin.com/in/sukantrai</span>
+                  </div>
+                </a>
+
+                <a href="tel:+917011860241" class="contact-link-item glass-card" style="text-decoration: none;">
+                  <div class="contact-link-icon" style="--link-color: #10B981;">
+                    <svg width="22" height="22" fill="none" stroke="#10B981" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.9 12.9 0 00.7 2.81 2 2 0 01-.45 2.11A8 8 0 0018 17.78a2 2 0 01-2 1.72h-3a2 2 0 01-1.72-2A16 16 0 006 12a16 16 0 004 4.78 2 2 0 01-1.72 2h-3a2 2 0 01-2-1.72 19.79 19.79 0 01-3.07-8.67A2 2 0 012 4.11V2a2 2 0 012-2h16a2 2 0 012 2v16" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="contact-link-label">Phone / WhatsApp</span>
+                    <span class="contact-link-value">+91 70118 60241</span>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Grievance Officer -->
+              <div class="grievance-officer" style="padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Grievance Officer (DPDP Act Section 10)</h4>
+                <p style="margin: 4px 0; color: var(--text-secondary);"><strong>Name:</strong> Sukant Rai</p>
+                <p style="margin: 4px 0; color: var(--text-secondary);"><strong>Designation:</strong> Data Protection / Grievance Officer</p>
+                <p style="margin: 4px 0; color: var(--text-secondary);"><strong>Email:</strong> <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a></p>
+                <p style="margin: 4px 0; color: var(--text-secondary);"><strong>Phone:</strong> <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a></p>
+              </div>
+            </div>
+
+            <div>
+              <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">Send a Message</h2>
+              <form class="contact-form glass-card" id="contactForm" action="https://formspree.io/f/mojprzqb" method="POST" style="padding: 32px; border-radius: var(--radius-xl); display: flex; flex-direction: column; gap: 20px;">
+                <input type="hidden" name="_token" id="csrfToken" value="" />
+                <div class="form-group">
+                  <label class="form-label" for="formName">Your Name <span style="color: var(--accent);">*</span></label>
+                  <input type="text" id="formName" name="name" class="form-input" placeholder="Enter your name" required maxlength="100" autocomplete="name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="formEmail">Your Email <span style="color: var(--accent);">*</span></label>
+                  <input type="email" id="formEmail" name="email" class="form-input" placeholder="Enter your email" required maxlength="254" autocomplete="email" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="formSubject">Subject</label>
+                  <input type="text" id="formSubject" name="subject" class="form-input" placeholder="What's this about?" maxlength="200" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="formMessage">Message <span style="color: var(--accent);">*</span></label>
+                  <textarea id="formMessage" name="message" class="form-input form-textarea" placeholder="Write your message here..." rows="5" required maxlength="2000"></textarea>
+                </div>
+
+                <!-- Consent Checkboxes -->
+                <div class="form-group form-consent">
+                  <label class="consent-label">
+                    <input type="checkbox" id="consentEmail" name="consent_email" value="yes" required />
+                    <span class="consent-text">I consent to having my email stored and used to respond to my inquiry. <a href="privacy.html" style="color: var(--accent);">Privacy Policy</a></span>
+                  </label>
+                </div>
+                <div class="form-group form-consent">
+                  <label class="consent-label">
+                    <input type="checkbox" id="consentAnalytics" name="consent_analytics" value="yes" />
+                    <span class="consent-text">I agree to receive occasional updates about portfolio projects and analytics insights.</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="submitFormBtn">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" />
+                  </svg>
+                  Send Message
+                </button>
+                <p class="form-success" id="formSuccess">Message sent. I'll get back to you soon.</p>
+              </form>
+            </div>
+          </div>
+
+          <article style="margin-top: 48px; padding: 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+            <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 16px; color: var(--text-primary);">Response Time & Expectations</h3>
+            <ul style="color: var(--text-secondary); padding-left: 20px;">
+              <li style="margin-bottom: 8px;">I aim to respond to all inquiries within <strong>2-3 business days</strong>.</li>
+              <li style="margin-bottom: 8px;">Internship applications and project proposals are prioritized.</li>
+              <li style="margin-bottom: 8px;">If you don't hear back within a week, please follow up via email.</li>
+              <li style="margin-bottom: 8px;">For urgent matters, please mention "URGENT" in the subject line.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="index.html#home" class="footer-logo">SR<span class="dot">.</span></a>
+        <p class="footer-tagline">Turning raw data into meaningful insights</p>
+        <div class="footer-socials">
+          <a href="mailto:sukantrai826@gmail.com" class="social-icon" id="footerEmail" aria-label="Email">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <a href="https://github.com/sukannntttt" target="_blank" rel="noopener" class="social-icon" id="footerGithub" aria-label="GitHub">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/sukantrai" target="_blank" rel="noopener" class="social-icon" id="footerLinkedin" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>© 2025 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
+        <p class="footer-sub">
+          <a href="privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp;
+          <a href="terms.html">Terms &amp; Conditions</a> &nbsp;&bull;&nbsp;
+          <a href="refund.html">Refund Policy</a>
+        </p>
+        <p class="footer-sub" style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
+          <strong>Sukant Rai</strong> (Individual Proprietor)<br>
+          [Your Full Address, City, State, PIN, India]<br>
+          Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a> &nbsp;|&nbsp;
+          Phone: <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a>
+        </p>
+        <p class="footer-sub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);">
+          Grievance Officer: Sukant Rai &nbsp;&bull;&nbsp;
+          Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a> &nbsp;|&nbsp;
+          Phone: <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

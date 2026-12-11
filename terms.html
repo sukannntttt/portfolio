@@ -1,62 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terms and Conditions - Sukant Rai Portfolio</title>
-  <meta name="description" content="Terms and conditions for Sukant Rai's data analyst portfolio website." />
+  <title>Terms & Conditions • Sukant Rai Portfolio</title>
+  <meta name="description" content="Terms and Conditions for Sukant Rai Portfolio website." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://portfoliosukant.netlify.app/terms.html" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#3B82F6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .legal-content { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-    .legal-content h1 { font-size: 2rem; margin-bottom: 1.5rem; }
-    .legal-content h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem; color: var(--blue); }
-    .legal-content p { margin-bottom: 1rem; line-height: 1.7; color: var(--text-secondary); }
-    .legal-content a { color: var(--blue); text-decoration: none; }
-    .legal-content a:hover { text-decoration: underline; }
-    .back-link { display: inline-block; margin-bottom: 2rem; color: var(--text-secondary); }
-    .back-link:hover { color: var(--blue); }
-  </style>
 </head>
-
 <body>
-  <a href="index.html" class="back-link">&#8592; Back to portfolio</a>
-
-  <div class="legal-content">
-    <h1>Terms and Conditions</h1>
-    <p><strong>Last updated:</strong> April 2025</p>
-
-    <h2>1. Acceptance of Terms</h2>
-    <p>By accessing and using portfoliosukant.netlify.app, you accept and agree to be bound by these Terms and Conditions.</p>
-
-    <h2>2. Content</h2>
-    <p>All content on this website, including text, images, and design, is created by and belongs to Sukant Rai. The content is provided for informational purposes only.</p>
-    <p>You may view, download, and print content from this site for your personal, non-commercial use only. You may not reproduce, distribute, or create derivative works without express permission.</p>
-
-    <h2>3. No Warranty</h2>
-    <p>This website is provided "as is" without warranties of any kind, either express or implied. I do not warrant that the site will be uninterrupted, secure, or error-free.</p>
-
-    <h2>4. Limitation of Liability</h2>
-    <p>I shall not be liable for any damages arising from your use of this website or inability to use it.</p>
-
-    <h2>5. External Links</h2>
-    <p>This website may contain links to external websites (GitHub, LinkedIn, etc.). I am not responsible for the content or privacy practices of these external sites.</p>
-
-    <h2>6. Contact Form</h2>
-    <p>Information submitted through the contact form is used solely for responding to your inquiry. I reserve the right to retain such information for business purposes.</p>
-
-    <h2>7. Modifications</h2>
-    <p>I reserve the right to modify these terms at any time. Continued use of the site after changes constitutes acceptance of the new terms.</p>
-
-    <h2>8. Governing Law</h2>
-    <p>These terms are governed by the laws of India.</p>
-
-    <h2>9. Contact</h2>
-    <p>For questions about these Terms, contact sukantrai826@gmail.com</p>
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" style="display: none;">
+    <div class="cookie-content">
+      <p class="cookie-text">We use cookies to improve your experience. <a href="/privacy.html#cookies">Privacy Policy</a></p>
+      <div class="cookie-buttons">
+        <button class="btn btn-secondary cookie-btn" id="cookieReject">Reject All</button>
+        <button class="btn btn-primary cookie-btn" id="cookieAccept">Accept All</button>
+        <button class="btn btn-outline cookie-btn" id="cookieCustomize">Customize</button>
+      </div>
+    </div>
   </div>
+
+  <!-- Cookie Customize Modal -->
+  <div class="cookie-modal" id="cookieModal" role="dialog" aria-label="Cookie preferences" style="display: none;">
+    <div class="cookie-modal-content">
+      <div class="cookie-modal-header">
+        <h3>Cookie Preferences</h3>
+        <button class="cookie-modal-close" id="cookieModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="cookie-modal-body">
+        <div class="cookie-category">
+          <h4>Essential Cookies <span class="cookie-badge required">Required</span></h4>
+          <p>Required for the website to function properly. Cannot be switched off.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" checked disabled />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Analytics Cookies</h4>
+          <p>Help us understand how visitors interact with the website.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="analyticsCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Marketing Cookies</h4>
+          <p>Used to deliver personalized advertisements.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="marketingCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="cookie-modal-footer">
+        <button class="btn btn-secondary" id="cookieSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html#home" class="nav-logo">SR<span class="dot">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home" class="nav-link" data-key="nav-home">Home</a></li>
+        <li><a href="index.html#about" class="nav-link" data-key="nav-about">About</a></li>
+        <li><a href="index.html#skills" class="nav-link" data-key="nav-skills">Skills</a></li>
+        <li><a href="index.html#tools" class="nav-link" data-key="nav-tools">Tools</a></li>
+        <li><a href="index.html#projects" class="nav-link" data-key="nav-projects">Projects</a></li>
+        <li><a href="index.html#certificates" class="nav-link" data-key="nav-certs">Certificates</a></li>
+        <li><a href="index.html#resume" class="nav-link" data-key="nav-resume">Resume</a></li>
+        <li><a href="index.html#education" class="nav-link" data-key="nav-edu">Education</a></li>
+        <li><a href="index.html#contact" class="nav-link" data-key="nav-contact">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" title="Switch to Hindi">
+        <span id="langLabel">HI</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="23"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hire Me Banner -->
+  <div id="hireBanner" class="hire-banner">
+    <span class="hire-banner-dot"></span>
+    <span><strong>Available for Internship</strong> - Aspiring Data Analyst open to opportunities in Delhi and Remote</span>
+    <a href="index.html#contact" class="hire-banner-btn">Hire Me</a>
+    <button class="hire-banner-close" id="hireBannerClose" aria-label="Close banner">&times;</button>
+  </div>
+
+  <!-- Main Content -->
+  <main style="padding-top: 100px;">
+    <section class="section" style="background: var(--bg-primary);">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 48px; text-align: left;">
+          <span class="section-label">Legal</span>
+          <h1 class="section-title" style="text-align: left; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px;">Terms & Conditions</h1>
+          <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9rem;">Last updated: December 2024 | Version 1.0</p>
+        </div>
+
+        <div style="max-width: 800px; line-height: 1.8;">
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">1. Acceptance of Terms</h2>
+            <p style="color: var(--text-secondary);">By accessing and using <strong>portfoliosukant.netlify.app</strong> ("Website"), you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree, please do not use the Website.</p>
+            <p style="color: var(--text-secondary);">These Terms constitute a legally binding agreement between you ("User", "you") and <strong>Sukant Rai</strong> ("Owner", "I", "me").</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">2. Nature of the Website</h2>
+            <p style="color: var(--text-secondary);">This Website is a personal portfolio showcasing my skills, projects, certificates, and resume as an aspiring Data Analyst. It is <strong>not an e-commerce platform</strong> and does not sell products, services, or subscriptions directly.</p>
+            <p style="color: var(--text-secondary);">Any inquiry submitted via the contact form is an expression of interest, not a contractual offer.</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">3. Intellectual Property</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">All content on this Website, including but not limited to:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 16px;">
+              <li style="margin-bottom: 8px;">Text, images, graphics, logos, icons</li>
+              <li style="margin-bottom: 8px;">Project descriptions, code snippets, certificate images</li>
+              <li style="margin-bottom: 8px;">Resume content, educational information</li>
+              <li style="margin-bottom: 8px;">Design, layout, CSS, JavaScript</li>
+            </ul>
+            <p style="color: var(--text-secondary);">is the intellectual property of Sukant Rai, unless otherwise credited. You may not reproduce, distribute, modify, or create derivative works without prior written permission, except for:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 16px;">
+              <li style="margin-bottom: 8px;">Viewing the Website for personal, non-commercial purposes</li>
+              <li style="margin-bottom: 8px;">Sharing links to the Website with attribution</li>
+              <li style="margin-bottom: 8px;">Fair use as permitted under applicable copyright law</li>
+            </ul>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">4. User Conduct</h2>
+            <p style="color: var(--text-secondary);">When using this Website, you agree NOT to:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px;">
+              <li style="margin-bottom: 8px;">Use the Website for any unlawful purpose</li>
+              <li style="margin-bottom: 8px;">Attempt to gain unauthorized access to any part of the Website</li>
+              <li style="margin-bottom: 8px;">Submit false, misleading, or harmful information via contact forms</li>
+              <li style="margin-bottom: 8px;">Use automated tools to scrape, crawl, or extract content</li>
+              <li style="margin-bottom: 8px;">Interfere with the Website's security or performance</li>
+              <li style="margin-bottom: 8px;">Send spam, chain letters, or unsolicited communications</li>
+            </ul>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">5. Contact Form Submissions</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">By submitting the contact form, you:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 16px;">
+              <li style="margin-bottom: 8px;">Confirm the information provided is accurate and complete</li>
+              <li style="margin-bottom: 8px;">Consent to your data being processed per the <a href="privacy.html" style="color: var(--accent);">Privacy Policy</a></li>
+              <li style="margin-bottom: 8px;">Understand this is an inquiry, not a guaranteed service agreement</li>
+              <li style="margin-bottom: 8px;">Acknowledge I may not respond to all inquiries</li>
+            </ul>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">6. External Links</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">This Website contains links to third-party websites (GitHub, LinkedIn, certificate providers, etc.). I am not responsible for the content, privacy practices, or terms of any third-party website. Your use of external links is at your own risk.</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">7. Disclaimers</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;"><strong>7.1 No Warranty:</strong> The Website is provided "as is" and "as available" without warranties of any kind, express or implied, including but not limited to merchantability, fitness for a particular purpose, or non-infringement.</p>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;"><strong>7.2 Accuracy:</strong> While I strive for accuracy, I do not guarantee that all information (project details, certificates, skills) is complete, current, or error-free. Certificate validity should be verified with issuing organizations.</p>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;"><strong>7.3 Availability:</strong> I do not guarantee uninterrupted or error-free access. The Website may be temporarily unavailable for maintenance.</p>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;"><strong>7.4 No Professional Advice:</strong> Content is for portfolio/informational purposes only and does not constitute professional data analysis, legal, financial, or career advice.</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">8. Limitation of Liability</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">To the maximum extent permitted by law, Sukant Rai shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or business opportunities, arising from:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px; margin-bottom: 16px;">
+              <li style="margin-bottom: 8px;">Your use or inability to use the Website</li>
+              <li style="margin-bottom: 8px;">Unauthorized access to or alteration of your data</li>
+              <li style="margin-bottom: 8px;">Third-party content or conduct on the Website</li>
+              <li style="margin-bottom: 8px;">Any errors, omissions, or interruptions in service</li>
+            </ul>
+            <p style="color: var(--text-secondary);">Total liability shall not exceed INR 1,000 (Indian Rupees One Thousand).</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">9. Indemnification</h2>
+            <p style="color: var(--text-secondary);">You agree to indemnify, defend, and hold harmless Sukant Rai from and against any claims, damages, losses, liabilities, and expenses (including legal fees) arising from your violation of these Terms, misuse of the Website, or infringement of any third-party rights.</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">10. Governing Law & Jurisdiction</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">These Terms are governed by the laws of the <strong>Republic of India</strong>. Any dispute arising from these Terms or the Website shall be subject to the exclusive jurisdiction of the courts in <strong>Delhi, India</strong>.</p>
+            <p style="color: var(--text-secondary);">Applicable laws include: Digital Personal Data Protection Act 2023, Information Technology Act 2000, Consumer Protection Act 2019, and Contract Act 1872.</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">11. Changes to Terms</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">I may update these Terms at any time. The "Last updated" date will be revised. Material changes will be posted on this page. Continued use after changes constitutes acceptance.</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">12. Severability</h2>
+            <p style="color: var(--text-secondary);">If any provision is found unenforceable, the remaining provisions continue in full force. The unenforceable provision will be modified to reflect the parties' intent to the maximum extent permitted.</p>
+          </article>
+
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">13. Contact</h2>
+            <p style="color: var(--text-secondary);">For questions about these Terms:</p>
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px;">
+              <p style="margin: 0 0 8px;"><strong>Sukant Rai</strong></p>
+              <p style="margin: 0 0 8px;">Aspiring Data Analyst</p>
+              <p style="margin: 0 0 8px;">Delhi, India</p>
+              <p style="margin: 0 0 8px;">Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a></p>
+              <p style="margin: 0;">Phone: <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="index.html#home" class="footer-logo">SR<span class="dot">.</span></a>
+        <p class="footer-tagline">Turning raw data into meaningful insights</p>
+        <div class="footer-socials">
+          <a href="mailto:sukantrai826@gmail.com" class="social-icon" id="footerEmail" aria-label="Email">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <a href="https://github.com/sukannntttt" target="_blank" rel="noopener" class="social-icon" id="footerGithub" aria-label="GitHub">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/sukantrai" target="_blank" rel="noopener" class="social-icon" id="footerLinkedin" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>© 2025 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
+        <p class="footer-sub">
+          <a href="index.html#about">About</a> &nbsp;&bull;&nbsp;
+          <a href="index.html#contact">Contact</a> &nbsp;&bull;&nbsp;
+          <a href="privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp;
+          <a href="terms.html">Terms &amp; Conditions</a> &nbsp;&bull;&nbsp;
+          <a href="refund.html">Refund Policy</a>
+        </p>
+        <p class="footer-sub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);">
+          Registered Address: [Your Full Address, City, State, PIN, India] &nbsp;&bull;&nbsp;
+          Grievance Officer: Sukant Rai &nbsp;&bull;&nbsp;
+          Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
 
   <script src="script.js"></script>
 </body>
-
 </html>

@@ -1,72 +1,589 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy - Sukant Rai Portfolio</title>
-  <meta name="description" content="Privacy policy for Sukant Rai's data analyst portfolio website." />
+  <title>Privacy Policy • Sukant Rai Portfolio</title>
+  <meta name="description" content="Privacy Policy for Sukant Rai Portfolio - How we collect, use, and protect your personal data under DPDP Act 2023." />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://portfoliosukant.netlify.app/privacy.html" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#3B82F6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .legal-content { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
-    .legal-content h1 { font-size: 2rem; margin-bottom: 1.5rem; }
-    .legal-content h2 { font-size: 1.4rem; margin-top: 2rem; margin-bottom: 1rem; color: var(--blue); }
-    .legal-content p { margin-bottom: 1rem; line-height: 1.7; color: var(--text-secondary); }
-    .legal-content a { color: var(--blue); text-decoration: none; }
-    .legal-content a:hover { text-decoration: underline; }
-    .back-link { display: inline-block; margin-bottom: 2rem; color: var(--text-secondary); }
-    .back-link:hover { color: var(--blue); }
-  </style>
 </head>
-
 <body>
-  <a href="index.html" class="back-link">&#8592; Back to portfolio</a>
-
-  <div class="legal-content">
-    <h1>Privacy Policy</h1>
-    <p><strong>Last updated:</strong> April 2025</p>
-
-    <h2>1. Introduction</h2>
-    <p>This Privacy Policy describes how Sukant Rai ("I", "me", or "my") collects, uses, and shares information when you visit portfoliosukant.netlify.app.</p>
-
-    <h2>2. Information I Collect</h2>
-    <p>I do not collect personal information from visitors to this portfolio. The website is a static site with no user accounts, registration, or personal data collection.</p>
-    <p>Third-party services used may collect anonymous analytics data:</p>
-    <ul style="margin-left: 1.5rem; list-style: disc; margin-bottom: 1rem; color: var(--text-secondary);">
-      <li><strong>Netlify:</strong> Logs basic visitor statistics (pages viewed, referrer, browser type)</li>
-      <li><strong>Formspree:</strong> Processes contact form submissions you choose to send</li>
-    </ul>
-
-    <h2>3. Cookies</h2>
-    <p>This website uses local storage to remember your preferences:</p>
-    <ul style="margin-left: 1.5rem; list-style: disc; margin-bottom: 1rem; color: var(--text-secondary);">
-      <li>Theme preference (dark/light mode)</li>
-      <li>Language preference (English/Hindi)</li>
-      <li>Hire banner dismissal state</li>
-    </ul>
-    <p>These are not cookies that track you across sites. They only store your own preferences on your device.</p>
-
-    <h2>4. Contact Form</h2>
-    <p>If you choose to send me a message through the contact form, the information you provide (name, email, message) is sent directly to my email address via Formspree. I will only use this information to respond to your inquiry.</p>
-
-    <h2>5. Third-Party Links</h2>
-    <p>This website contains links to external sites (GitHub, LinkedIn, email). I am not responsible for the privacy practices of these external sites. Please review their privacy policies.</p>
-
-    <h2>6. Data Retention</h2>
-    <p>I retain contact form submissions only as long as necessary to respond to your inquiry. After that, the information is deleted.</p>
-
-    <h2>7. Children's Privacy</h2>
-    <p>This website is not directed to children under 13. I do not knowingly collect personal information from children.</p>
-
-    <h2>8. Changes to This Policy</h2>
-    <p>I may update this Privacy Policy periodically. Changes will be posted on this page with an updated revision date.</p>
-
-    <h2>9. Contact</h2>
-    <p>If you have questions about this Privacy Policy, please contact me at sukantrai826@gmail.com</p>
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" style="display: none;">
+    <div class="cookie-content">
+      <p class="cookie-text">We use cookies to improve your experience. <a href="/privacy.html#cookies">Privacy Policy</a></p>
+      <div class="cookie-buttons">
+        <button class="btn btn-secondary cookie-btn" id="cookieReject">Reject All</button>
+        <button class="btn btn-primary cookie-btn" id="cookieAccept">Accept All</button>
+        <button class="btn btn-outline cookie-btn" id="cookieCustomize">Customize</button>
+      </div>
+    </div>
   </div>
+
+  <!-- Cookie Customize Modal -->
+  <div class="cookie-modal" id="cookieModal" role="dialog" aria-label="Cookie preferences" style="display: none;">
+    <div class="cookie-modal-content">
+      <div class="cookie-modal-header">
+        <h3>Cookie Preferences</h3>
+        <button class="cookie-modal-close" id="cookieModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="cookie-modal-body">
+        <div class="cookie-category">
+          <h4>Essential Cookies <span class="cookie-badge required">Required</span></h4>
+          <p>Required for the website to function properly. Cannot be switched off.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" checked disabled />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Analytics Cookies</h4>
+          <p>Help us understand how visitors interact with the website.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="analyticsCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Marketing Cookies</h4>
+          <p>Used to deliver personalized advertisements.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="marketingCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="cookie-modal-footer">
+        <button class="btn btn-secondary" id="cookieSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">SR<span class="dot">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home" class="nav-link" data-key="nav-home">Home</a></li>
+        <li><a href="index.html#about" class="nav-link" data-key="nav-about">About</a></li>
+        <li><a href="index.html#skills" class="nav-link" data-key="nav-skills">Skills</a></li>
+        <li><a href="index.html#tools" class="nav-link" data-key="nav-tools">Tools</a></li>
+        <li><a href="index.html#projects" class="nav-link" data-key="nav-projects">Projects</a></li>
+        <li><a href="index.html#certificates" class="nav-link" data-key="nav-certs">Certificates</a></li>
+        <li><a href="index.html#resume" class="nav-link" data-key="nav-resume">Resume</a></li>
+        <li><a href="index.html#education" class="nav-link" data-key="nav-edu">Education</a></li>
+        <li><a href="index.html#contact" class="nav-link" data-key="nav-contact">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" title="Switch to Hindi">
+        <span id="langLabel">HI</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="23"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hire Me Banner -->
+  <div id="hireBanner" class="hire-banner">
+    <span class="hire-banner-dot"></span>
+    <span><strong>Available for Internship</strong> - Aspiring Data Analyst open to opportunities in Delhi and Remote</span>
+    <a href="index.html#contact" class="hire-banner-btn">Hire Me</a>
+    <button class="hire-banner-close" id="hireBannerClose" aria-label="Close banner">&times;</button>
+  </div>
+
+  <!-- Main Content -->
+  <main style="padding-top: 100px;">
+    <section class="section" style="background: var(--bg-primary);">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 48px; text-align: left;">
+          <span class="section-label">Legal</span>
+          <h1 class="section-title" style="text-align: left; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px;">Privacy Policy</h1>
+          <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9rem;">Last updated: December 2024 | Version 1.0</p>
+        </div>
+
+        <div style="max-width: 800px; line-height: 1.8;">
+          <!-- 1. Introduction -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">1. Introduction</h2>
+            <p style="color: var(--text-secondary);">This Privacy Policy explains how <strong>Sukant Rai</strong> ("I", "me", "my") collects, uses, discloses, and safeguards your personal information when you visit <strong>portfoliosukant.netlify.app</strong> (the "Website").</p>
+            <p style="color: var(--text-secondary);">This policy complies with the <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>, the <strong>Information Technology Act, 2000</strong> and its <strong>SPDI Rules, 2011</strong>, the <strong>Consumer Protection Act, 2019</strong>, and the <strong>CCPA guidelines</strong> on misleading ads and dark patterns.</p>
+            <p style="color: var(--text-secondary);"><strong>Data Controller:</strong> Sukant Rai (Individual/Portfolio Owner)</p>
+            <p style="color: var(--text-secondary);"><strong>Contact:</strong> <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a></p>
+          </article>
+
+          <!-- 2. Data We Collect -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">2. Personal Data We Collect</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">I collect only the data necessary for the specific purposes described below, in accordance with the data minimization principle under Section 8 of the DPDP Act 2023.</p>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">2.1 Contact Form Data</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.9rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border);">
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Field</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Purpose</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Legal Basis</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Retention</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Name</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Identify the sender</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Consent (Art. 7 DPDP)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">6 months after last contact</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Email</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Respond to inquiry</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Consent (Art. 7 DPDP)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">6 months after last contact</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Subject</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Categorize inquiry</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Consent (Art. 7 DPDP)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">6 months after last contact</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Message</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Understand inquiry</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Consent (Art. 7 DPDP)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">6 months after last contact</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">2.2 Consent Preferences</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.9rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border);">
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Data</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Purpose</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Legal Basis</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Retention</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Email consent (required)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Permission to store &amp; use email for reply</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Consent (Art. 7 DPDP)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Until withdrawn or 6 months</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Analytics consent (optional)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Send portfolio updates</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Consent (Art. 7 DPDP)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Until withdrawn or 12 months</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">2.3 Automatic/Technical Data</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.9rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border);">
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Data</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Purpose</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Legal Basis</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Retention</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">IP address (hashed)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Security, abuse prevention</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Legitimate interest</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">30 days</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Browser/Device info</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Compatibility, debugging</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Legitimate interest</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Session only</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Referrer URL</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Traffic source analysis</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Consent (if analytics accepted)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">13 months (GA4 default)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Language preference</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Show correct language</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Legitimate interest</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">12 months (localStorage)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Theme preference</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Show dark/light mode</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Legitimate interest</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">12 months (localStorage)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">2.4 Cookie Data</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">See <a href="#cookies" style="color: var(--accent);">Section 7: Cookies &amp; Trackers</a> for a complete list of every cookie and tracker used on this Website.</p>
+          </article>
+
+          <!-- 3. Why We Collect Data -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">3. Purposes of Processing</h2>
+            <ul style="color: var(--text-secondary); padding-left: 20px;">
+              <li style="margin-bottom: 8px;"><strong>Respond to inquiries:</strong> Process contact form submissions and reply via email.</li>
+              <li style="margin-bottom: 8px;"><strong>Security:</strong> Detect and prevent spam, abuse, and unauthorized access.</li>
+              <li style="margin-bottom: 8px;"><strong>Website functionality:</strong> Remember language, theme, and cookie preferences.</li>
+              <li style="margin-bottom: 8px;"><strong>Analytics (with consent):</strong> Understand visitor behavior to improve content and user experience.</li>
+              <li style="margin-bottom: 8px;"><strong>Marketing (with consent):</strong> Send occasional portfolio updates and project announcements.</li>
+              <li style="margin-bottom: 8px;"><strong>Legal compliance:</strong> Fulfill obligations under applicable laws.</li>
+            </ul>
+          </article>
+
+          <!-- 4. Sharing & Disclosure -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">4. Who We Share Data With</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">I do not sell your personal data. Data is shared only with the following categories of recipients for the purposes described:</p>
+
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.9rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border);">
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Recipient</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Purpose</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Data Shared</th>
+                  <th style="text-align: left; padding: 12px 8px; color: var(--text-primary);">Location</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);"><strong>Formspree</strong> (Form processor)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Deliver contact form submissions to my email</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Name, Email, Subject, Message, Consent flags, IP (hashed)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">USA (Standard Contractual Clauses)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);"><strong>Netlify</strong> (Hosting/CDN)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Host website, serve assets, DDoS protection</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">IP address, request logs, browser info</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Global (EU/US edge nodes)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);"><strong>Google Fonts</strong> (via fonts.googleapis.com)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Load Inter &amp; JetBrains Mono fonts</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">IP address, User-Agent, Referrer</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Global (Google infrastructure)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);"><strong>Google Analytics (GA4)</strong> <em>(only if consent given)</em></td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Aggregate traffic analysis</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Pseudonymous Client ID, Page views, Events, Referrer</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">USA (Standard Contractual Clauses)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 12px 8px; color: var(--text-secondary);"><strong>Email Service Provider</strong> (if marketing consent given)</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Send portfolio update emails</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">Email address, Name</td>
+                  <td style="padding: 12px 8px; color: var(--text-secondary);">[Provider location - needs your input]</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p style="color: var(--text-secondary); margin-top: 16px;">I may also disclose data when required by law, court order, or to protect legal rights.</p>
+          </article>
+
+          <!-- 5. Data Retention -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">5. Data Retention</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">I retain personal data only as long as necessary for the purposes stated, or as required by law:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px;">
+              <li style="margin-bottom: 8px;"><strong>Contact form data:</strong> 6 months after last correspondence, then deleted.</li>
+              <li style="margin-bottom: 8px;"><strong>Consent records:</strong> Until consent is withdrawn or 12 months of inactivity.</li>
+              <li style="margin-bottom: 8px;"><strong>Analytics data (GA4):</strong> 13 months (Google default), then auto-deleted.</li>
+              <li style="margin-bottom: 8px;"><strong>Server logs (Netlify):</strong> Per Netlify's retention policy (typically 30 days).</li>
+              <li style="margin-bottom: 8px;"><strong>Cookie preferences:</strong> 12 months from last update (stored in localStorage).</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 12px;">After retention periods expire, data is permanently deleted or anonymized so it can no longer identify you.</p>
+          </article>
+
+          <!-- 6. Your Rights -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">6. Your Rights (Under DPDP Act 2023 &amp; Applicable Laws)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">You have the following rights regarding your personal data:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px;">
+              <li style="margin-bottom: 12px;"><strong>Right to Access:</strong> Request a copy of the personal data I hold about you.</li>
+              <li style="margin-bottom: 12px;"><strong>Right to Correction:</strong> Request correction of inaccurate or incomplete data.</li>
+              <li style="margin-bottom: 12px;"><strong>Right to Erasure:</strong> Request deletion of your data (subject to legal retention obligations).</li>
+              <li style="margin-bottom: 12px;"><strong>Right to Withdraw Consent:</strong> Withdraw consent for email storage, analytics, or marketing at any time. This does not affect processing before withdrawal.</li>
+              <li style="margin-bottom: 12px;"><strong>Right to Data Portability:</strong> Receive your data in a structured, commonly used, machine-readable format.</li>
+              <li style="margin-bottom: 12px;"><strong>Right to Object:</strong> Object to processing based on legitimate interests (e.g., security logs).</li>
+              <li style="margin-bottom: 12px;"><strong>Right to Restrict Processing:</strong> Request limitation of processing in certain circumstances.</li>
+              <li style="margin-bottom: 12px;"><strong>Right to Nominate:</strong> Nominate a person to exercise your rights in case of death or incapacity (DPDP Act Section 14).</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 16px;"><strong>To exercise any right:</strong> Email <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a> with "Privacy Request" in the subject line. I will respond within 30 days as required by the DPDP Act.</p>
+          </article>
+
+          <!-- 7. Cookies & Trackers -->
+          <article id="cookies" style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">7. Cookies &amp; Trackers — Complete Inventory</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">This Website uses the following cookies and similar technologies. Non-essential cookies are <strong>not loaded until you accept</strong> via the cookie banner.</p>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">7.1 Essential Cookies (Always Active)</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.85rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border);">
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Name</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Provider</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Purpose</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Expiry</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">csrfToken</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">This Website</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">CSRF protection for contact form</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Session</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">cookieConsent</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">This Website</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Store cookie preferences</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">12 months</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">lang</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">This Website</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Language preference</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">12 months</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">theme</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">This Website</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Dark/light mode preference</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">12 months</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">bannerClosed</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">This Website</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Hire banner dismissal</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Session</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">7.2 Analytics Cookies (Require Consent)</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.85rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border);">
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Name</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Provider</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Purpose</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Expiry</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">_ga</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google Analytics</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Distinguish users</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">13 months</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">_ga_XXXXXXXX</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google Analytics</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Persist session state</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">13 months</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">_gid</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google Analytics</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Distinguish users (24h)</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">24 hours</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary); font-family: monospace;">_gat</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google Analytics</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Throttle request rate</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">1 minute</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">7.3 Marketing/Advertising Cookies (Require Consent)</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 12px;">Currently, no marketing cookies are active. If added in future (e.g., Google Ads, Meta Pixel), they will be listed here and require explicit consent.</p>
+
+            <h3 style="font-size: 1.1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-primary);">7.4 Third-Party Scripts &amp; Embeds</h3>
+            <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.85rem;">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border);">
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Script/Embed</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Provider</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Data Sent</th>
+                  <th style="text-align: left; padding: 10px 8px; color: var(--text-primary);">Loaded</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google Fonts (Inter, JetBrains Mono)</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">IP, User-Agent, Referrer</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Always (preconnect)</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google Analytics (gtag.js)</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Google</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Page views, events, Client ID</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">Only after analytics consent</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">External Icons (icons8, devicons)</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">icons8.com, cdn.jsdelivr.net</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">IP, Referrer</td>
+                  <td style="padding: 10px 8px; color: var(--text-secondary);">On page load</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+
+          <!-- 8. Security -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">8. Data Security</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">I implement appropriate technical and organizational measures to protect your data:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px;">
+              <li style="margin-bottom: 8px;"><strong>Encryption in transit:</strong> All traffic via HTTPS (TLS 1.2+) enforced by Netlify.</li>
+              <li style="margin-bottom: 8px;"><strong>Form protection:</strong> CSRF tokens on contact form; server-side validation by Formspree.</li>
+              <li style="margin-bottom: 8px;"><strong>Input sanitization:</strong> Client-side XSS prevention (textContent encoding).</li>
+              <li style="margin-bottom: 8px;"><strong>Access control:</strong> Only I have access to form submissions and analytics dashboards.</li>
+              <li style="margin-bottom: 8px;"><strong>Data minimization:</strong> Only necessary fields collected; no sensitive personal data (health, biometrics, etc.).</li>
+              <li style="margin-bottom: 8px;"><strong>Regular review:</strong> Security practices reviewed quarterly.</li>
+            </ul>
+            <p style="color: var(--text-secondary); margin-top: 16px;"><strong>Breach notification:</strong> In the unlikely event of a data breach affecting your rights, I will notify you and the Data Protection Board of India within 72 hours as required by the DPDP Act.</p>
+          </article>
+
+          <!-- 9. International Transfers -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">9. International Data Transfers</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">Some recipients are located outside India. Transfers are safeguarded as follows:</p>
+            <ul style="color: var(--text-secondary); padding-left: 20px;">
+              <li style="margin-bottom: 8px;"><strong>Formspree (USA):</strong> Standard Contractual Clauses (SCCs) + Formspree's privacy commitments.</li>
+              <li style="margin-bottom: 8px;"><strong>Google Analytics/Fonts (USA):</strong> Google's SCCs and adequacy decisions.</li>
+              <li style="margin-bottom: 8px;"><strong>Netlify (Global CDN):</strong> SCCs; data processed at nearest edge node.</li>
+              <li style="margin-bottom: 8px;"><strong>Icon CDNs (Global):</strong> Legitimate interest; no personal identifiers sent beyond IP/Referrer.</li>
+            </ul>
+          </article>
+
+          <!-- 10. Children's Data -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">10. Children's Data</h2>
+            <p style="color: var(--text-secondary);">This Website is not directed to children under 18. I do not knowingly collect personal data from children. If you are a parent/guardian and believe your child has provided data, contact me at <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a> to request deletion.</p>
+          </article>
+
+          <!-- 11. Grievance Officer -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">11. Grievance Officer (DPDP Act Section 10)</h2>
+            <p style="color: var(--text-secondary);">As required by the Digital Personal Data Protection Act 2023, the Grievance Officer for this Website is:</p>
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-top: 16px;">
+              <p style="margin: 0 0 8px;"><strong>Name:</strong> Sukant Rai</p>
+              <p style="margin: 0 0 8px;"><strong>Designation:</strong> Data Protection / Grievance Officer</p>
+              <p style="margin: 0 0 8px;"><strong>Email:</strong> <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a></p>
+              <p style="margin: 0;"><strong>Phone:</strong> <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a></p>
+            </div>
+            <p style="color: var(--text-secondary); margin-top: 16px;">You may also lodge a complaint with the Data Protection Board of India at <a href="https://dpb.gov.in" target="_blank" rel="noopener" style="color: var(--accent);">dpb.gov.in</a> if unsatisfied with the resolution.</p>
+          </article>
+
+          <!-- 12. Changes to This Policy -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">12. Changes to This Policy</h2>
+            <p style="color: var(--text-secondary);">I may update this Privacy Policy to reflect changes in practices or laws. The "Last updated" date at the top will be revised. Material changes will be announced via a notice on the Website. Continued use after changes constitutes acceptance.</p>
+          </article>
+
+          <!-- 13. Contact -->
+          <article style="margin-bottom: 40px;">
+            <h2 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">13. Contact</h2>
+            <p style="color: var(--text-secondary);">For questions, complaints, or to exercise your rights:</p>
+            <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px;">
+              <p style="margin: 0 0 8px;"><strong>Sukant Rai</strong></p>
+              <p style="margin: 0 0 8px;">Aspiring Data Analyst</p>
+              <p style="margin: 0 0 8px;">Delhi, India</p>
+              <p style="margin: 0 0 8px;">Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a></p>
+              <p style="margin: 0;">Phone: <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="index.html#home" class="footer-logo">SR<span class="dot">.</span></a>
+        <p class="footer-tagline">Turning raw data into meaningful insights</p>
+        <div class="footer-socials">
+          <a href="mailto:sukantrai826@gmail.com" class="social-icon" id="footerEmail" aria-label="Email">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <a href="https://github.com/sukannntttt" target="_blank" rel="noopener" class="social-icon" id="footerGithub" aria-label="GitHub">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/sukantrai" target="_blank" rel="noopener" class="social-icon" id="footerLinkedin" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>© 2025 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
+        <p class="footer-sub">
+          <a href="index.html#about">About</a> &nbsp;&bull;&nbsp;
+          <a href="index.html#contact">Contact</a> &nbsp;&bull;&nbsp;
+          <a href="privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp;
+          <a href="terms.html">Terms &amp; Conditions</a> &nbsp;&bull;&nbsp;
+          <a href="refund.html">Refund Policy</a>
+        </p>
+        <p class="footer-sub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);">
+          Registered Address: [Your Full Address, City, State, PIN, India] &nbsp;&bull;&nbsp;
+          Grievance Officer: Sukant Rai &nbsp;&bull;&nbsp;
+          Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
 
   <script src="script.js"></script>
 </body>
-
 </html>

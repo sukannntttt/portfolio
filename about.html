@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us • Sukant Rai Portfolio</title>
+  <meta name="description" content="About Sukant Rai - Aspiring Data Analyst, education, background, and mission." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://portfoliosukant.netlify.app/about.html" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#3B82F6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" style="display: none;">
+    <div class="cookie-content">
+      <p class="cookie-text">We use cookies to improve your experience. <a href="/privacy.html#cookies">Privacy Policy</a></p>
+      <div class="cookie-buttons">
+        <button class="btn btn-secondary cookie-btn" id="cookieReject">Reject All</button>
+        <button class="btn btn-primary cookie-btn" id="cookieAccept">Accept All</button>
+        <button class="btn btn-outline cookie-btn" id="cookieCustomize">Customize</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Customize Modal -->
+  <div class="cookie-modal" id="cookieModal" role="dialog" aria-label="Cookie preferences" style="display: none;">
+    <div class="cookie-modal-content">
+      <div class="cookie-modal-header">
+        <h3>Cookie Preferences</h3>
+        <button class="cookie-modal-close" id="cookieModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="cookie-modal-body">
+        <div class="cookie-category">
+          <h4>Essential Cookies <span class="cookie-badge required">Required</span></h4>
+          <p>Required for the website to function properly. Cannot be switched off.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" checked disabled />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Analytics Cookies</h4>
+          <p>Help us understand how visitors interact with the website.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="analyticsCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Marketing Cookies</h4>
+          <p>Used to deliver personalized advertisements.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="marketingCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="cookie-modal-footer">
+        <button class="btn btn-secondary" id="cookieSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html#home" class="nav-logo">SR<span class="dot">.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#home" class="nav-link" data-key="nav-home">Home</a></li>
+        <li><a href="index.html#about" class="nav-link" data-key="nav-about">About</a></li>
+        <li><a href="index.html#skills" class="nav-link" data-key="nav-skills">Skills</a></li>
+        <li><a href="index.html#tools" class="nav-link" data-key="nav-tools">Tools</a></li>
+        <li><a href="index.html#projects" class="nav-link" data-key="nav-projects">Projects</a></li>
+        <li><a href="index.html#certificates" class="nav-link" data-key="nav-certs">Certificates</a></li>
+        <li><a href="index.html#resume" class="nav-link" data-key="nav-resume">Resume</a></li>
+        <li><a href="index.html#education" class="nav-link" data-key="nav-edu">Education</a></li>
+        <li><a href="index.html#contact" class="nav-link" data-key="nav-contact">Contact</a></li>
+      </ul>
+      <button class="lang-toggle" id="langToggle" aria-label="Toggle language" title="Switch to Hindi">
+        <span id="langLabel">HI</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="23"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+        </svg>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hire Me Banner -->
+  <div id="hireBanner" class="hire-banner">
+    <span class="hire-banner-dot"></span>
+    <span><strong>Available for Internship</strong> - Aspiring Data Analyst open to opportunities in Delhi and Remote</span>
+    <a href="index.html#contact" class="hire-banner-btn">Hire Me</a>
+    <button class="hire-banner-close" id="hireBannerClose" aria-label="Close banner">&times;</button>
+  </div>
+
+  <!-- Main Content -->
+  <main style="padding-top: 100px;">
+    <section class="section" style="background: var(--bg-primary);">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 48px; text-align: left;">
+          <span class="section-label">About</span>
+          <h1 class="section-title" style="text-align: left; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px;">About Me</h1>
+          <p style="color: var(--text-secondary); margin-top: 8px; font-size: 0.9rem;">Aspiring Data Analyst from Delhi, India</p>
+        </div>
+
+        <div style="max-width: 900px; line-height: 1.8;">
+          <article style="margin-bottom: 48px; display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start;">
+            <div>
+              <div style="aspect-ratio: 3/4; border-radius: var(--radius-xl); overflow: hidden; background: var(--bg-secondary);">
+                <img src="profile.jpg" alt="Sukant Rai - Aspiring Data Analyst" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%);" />
+              </div>
+            </div>
+            <div>
+              <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 16px; color: var(--text-primary);">Sukant Rai</h2>
+              <p style="color: var(--accent); font-weight: 600; margin-bottom: 24px;">Aspiring Data Analyst | B.Tech Student</p>
+              <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                I'm a B.Tech student at <strong>International Institute of Technology and Management, Delhi</strong>, passionate about turning raw data into actionable insights. My journey in data analytics began with curiosity about how numbers tell stories, and it has grown into a dedicated pursuit of mastering the tools and techniques that drive data-driven decision-making.
+              </p>
+              <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                Currently, I'm building expertise in <strong>Excel, SQL, Python, and Power BI</strong> — the core stack for modern data analytics. I enjoy the entire data lifecycle: from cleaning messy datasets and writing complex queries, to building interactive dashboards that make insights accessible to stakeholders.
+              </p>
+              <p style="color: var(--text-secondary); margin-bottom: 24px;">
+                I'm actively seeking <strong>internship opportunities</strong> where I can apply my analytical skills, learn from experienced professionals, and contribute to real-world data projects.
+              </p>
+              <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;">
+                <a href="index.html#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="resume.pdf" download class="btn btn-outline">Download Resume</a>
+              </div>
+            </div>
+          </article>
+
+          <article style="margin-bottom: 48px;">
+            <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">Education</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+              <div class="glass-card" style="padding: 24px; border-radius: var(--radius-lg);">
+                <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary);">Bachelor of Technology (B.Tech)</h3>
+                <p style="color: var(--accent); font-weight: 600; margin-bottom: 8px;">International Institute of Technology and Management, Delhi</p>
+                <p style="color: var(--text-secondary); margin-bottom: 16px;"><strong>Status:</strong> Currently Pursuing</p>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px;">Focus on data analytics, programming, and problem-solving. Building expertise in tools and techniques essential for a career in data science.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <span style="padding: 6px 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--accent-light);">Data Analytics</span>
+                  <span style="padding: 6px 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--accent-light);">Python</span>
+                  <span style="padding: 6px 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--accent-light);">SQL</span>
+                  <span style="padding: 6px 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--accent-light);">Power BI</span>
+                  <span style="padding: 6px 12px; background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.25); border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--accent-light);">Statistics</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article style="margin-bottom: 48px;">
+            <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">Certifications & Workshops</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+              <div class="glass-card" style="padding: 20px; border-radius: var(--radius-lg);">
+                <h4 style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Data Analytics Fundamentals</h4>
+                <p style="color: var(--accent-light); font-size: 0.9rem; margin-bottom: 4px;">Google</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">Jan 2025</p>
+              </div>
+              <div class="glass-card" style="padding: 20px; border-radius: var(--radius-lg);">
+                <h4 style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Excel for Data Analysis</h4>
+                <p style="color: var(--accent-light); font-size: 0.9rem; margin-bottom: 4px;">Coursera</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">Feb 2025</p>
+              </div>
+              <div class="glass-card" style="padding: 20px; border-radius: var(--radius-lg);">
+                <h4 style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">SQL for Beginners</h4>
+                <p style="color: var(--accent-light); font-size: 0.9rem; margin-bottom: 4px;">Udemy</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">Mar 2025</p>
+              </div>
+              <div class="glass-card" style="padding: 20px; border-radius: var(--radius-lg);">
+                <h4 style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Python for Data Analysis</h4>
+                <p style="color: var(--accent-light); font-size: 0.9rem; margin-bottom: 4px;">Coursera</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">Apr 2025</p>
+              </div>
+              <div class="glass-card" style="padding: 20px; border-radius: var(--radius-lg); border-left: 4px solid #FF6B2B;">
+                <h4 style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">DSA in Java Workshop</h4>
+                <p style="color: #FF9500; font-size: 0.9rem; margin-bottom: 4px;">IIT Delhi</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">2025</p>
+              </div>
+              <div class="glass-card" style="padding: 20px; border-radius: var(--radius-lg); border-left: 4px solid #FF6B2B;">
+                <h4 style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Ethical Hacking Workshop</h4>
+                <p style="color: #FF9500; font-size: 0.9rem; margin-bottom: 4px;">IIT Delhi</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">2025</p>
+              </div>
+              <div class="glass-card" style="padding: 20px; border-radius: var(--radius-lg); border-left: 4px solid #EF4444;">
+                <h4 style="font-weight: 600; margin-bottom: 4px; color: var(--text-primary);">Hackathon Participation</h4>
+                <p style="color: #F87171; font-size: 0.9rem; margin-bottom: 4px;">Competition Certificate</p>
+                <p style="color: var(--text-muted); font-size: 0.8rem;">2025</p>
+              </div>
+            </div>
+          </article>
+
+          <article style="margin-bottom: 48px;">
+            <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">Mission & Values</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;">
+              <div style="padding: 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Data-Driven Decisions</h3>
+                <p style="color: var(--text-secondary);">Believing that every business decision should be backed by evidence, not intuition.</p>
+              </div>
+              <div style="padding: 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Continuous Learning</h3>
+                <p style="color: var(--text-secondary);">Committed to staying current with evolving data tools, techniques, and best practices.</p>
+              </div>
+              <div style="padding: 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Clear Communication</h3>
+                <p style="color: var(--text-secondary);">Translating complex data insights into clear, actionable recommendations for stakeholders.</p>
+              </div>
+              <div style="padding: 24px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);">
+                <h3 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--text-primary);">Ethical Analytics</h3>
+                <p style="color: var(--text-secondary);">Ensuring data privacy, avoiding bias, and using data responsibly for positive impact.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="index.html#home" class="footer-logo">SR<span class="dot">.</span></a>
+        <p class="footer-tagline">Turning raw data into meaningful insights</p>
+        <div class="footer-socials">
+          <a href="mailto:sukantrai826@gmail.com" class="social-icon" id="footerEmail" aria-label="Email">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </a>
+          <a href="https://github.com/sukannntttt" target="_blank" rel="noopener" class="social-icon" id="footerGithub" aria-label="GitHub">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+            </svg>
+          </a>
+          <a href="https://linkedin.com/in/sukantrai" target="_blank" rel="noopener" class="social-icon" id="footerLinkedin" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>© 2025 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
+        <p class="footer-sub">
+          <a href="privacy.html">Privacy Policy</a> &nbsp;&bull;&nbsp;
+          <a href="terms.html">Terms &amp; Conditions</a> &nbsp;&bull;&nbsp;
+          <a href="refund.html">Refund Policy</a>
+        </p>
+        <p class="footer-sub" style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
+          <strong>Sukant Rai</strong> (Individual Proprietor)<br>
+          [Your Full Address, City, State, PIN, India]<br>
+          Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a> &nbsp;|&nbsp;
+          Phone: <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a>
+        </p>
+        <p class="footer-sub" style="margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);">
+          Grievance Officer: Sukant Rai &nbsp;&bull;&nbsp;
+          Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a> &nbsp;|&nbsp;
+          Phone: <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
