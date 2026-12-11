@@ -504,7 +504,7 @@
             <ul style="color: var(--text-secondary); padding-left: 20px;">
               <li style="margin-bottom: 8px;"><strong>Encryption in transit:</strong> All traffic via HTTPS (TLS 1.2+) enforced by Netlify.</li>
               <li style="margin-bottom: 8px;"><strong>Form protection:</strong> CSRF tokens on contact form; server-side validation by Formspree.</li>
-              <li style="margin-bottom: 8px;"><strong>Input sanitization:</strong> Client-side XSS prevention (textContent encoding), server-side HTML escaping.</li>
+              <li style="margin-bottom: 8px;"><strong>Input encoding:</strong> Client-side XSS prevention (textContent encoding) and server-side HTML escaping. This is technical encoding for display safety — it is not redaction, and the full content of what you type is still transmitted and processed.</li>
               <li style="margin-bottom: 8px;"><strong>Rate limiting:</strong> IP and session counters on the chatbot API. These are in-memory and instance-local (reset on deploy, do not persist across instances) — best-effort backstops, not distributed rate limiting.</li>
               <li style="margin-bottom: 8px;"><strong>Prompt injection protections:</strong> Input length limits, system instructions separated from user content, suspicious-pattern logging. These are layered mitigations; complete prevention is not guaranteed.</li>
               <li style="margin-bottom: 8px;"><strong>Security headers:</strong> CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy via netlify.toml.</li>
