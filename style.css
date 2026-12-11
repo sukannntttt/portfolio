@@ -61,6 +61,50 @@
   --transition-slow: 0.4s ease;
 }
 
+/* ──────────────────── LIGHT MODE ──────────────────── */
+body.light-mode {
+  --bg-primary:    #f8fafc;
+  --bg-secondary:  #f1f5f9;
+  --bg-card:       rgba(0,0,0,0.03);
+  --bg-card-hover: rgba(0,0,0,0.06);
+  --border:        rgba(0,0,0,0.1);
+  --border-hover:  rgba(59,130,246,0.5);
+  --text-primary:  #0f172a;
+  --text-secondary:#334155;
+  --text-muted:    #64748b;
+  --shadow-sm:  0 2px 12px rgba(0,0,0,0.08);
+  --shadow-md:  0 8px 32px rgba(0,0,0,0.12);
+  --shadow-lg:  0 20px 60px rgba(0,0,0,0.15);
+}
+body.light-mode .navbar.scrolled {
+  background: rgba(248,250,252,0.92);
+  border-bottom-color: rgba(0,0,0,0.08);
+}
+body.light-mode .nav-links { background: rgba(248,250,252,0.97); }
+body.light-mode .hero-photo { border-color: #dbeafe; }
+body.light-mode .hire-banner {
+  background: var(--bg-secondary);
+  border-bottom-color: var(--border);
+  color: var(--text-secondary);
+}
+body.light-mode .hire-banner-close { color: var(--text-muted); }
+body.light-mode .hire-banner-close:hover { color: var(--text-primary); }
+body.light-mode .form-input { background: rgba(0,0,0,0.03); color: #0f172a; }
+body.light-mode .theme-toggle { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); color: #0f172a; }
+body.light-mode .theme-toggle:hover { background: rgba(59,130,246,0.15); border-color: var(--accent); color: var(--accent); }
+body.light-mode .lang-toggle { background: rgba(0,0,0,0.06); border-color: rgba(0,0,0,0.12); color: #334155; }
+body.light-mode .lang-toggle:hover { background: rgba(6,182,212,0.12); border-color: var(--cyan); color: var(--cyan); }
+body.light-mode .chat-btn { background: var(--accent); }
+body.light-mode .chat-container { background: var(--bg-card); border-color: var(--border); }
+body.light-mode .chat-header { background: rgba(59,130,246,0.15); border-color: var(--border); }
+body.light-mode .ai-message .message-avatar { background: rgba(59,130,246,0.2); color: var(--accent-light); }
+body.light-mode .user-message .message-avatar { background: rgba(59,130,246,0.15); color: var(--accent-light); }
+body.light-mode .ai-message .message-content { background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.15); }
+body.light-mode .chat-input { background: rgba(0,0,0,0.03); color: #0f172a; border-color: var(--border); }
+body.light-mode .chat-input:focus { border-color: var(--accent); }
+body.light-mode .social-icon { background: var(--bg-card); border-color: var(--border); color: var(--text-secondary); }
+body.light-mode .social-icon:hover { border-color: var(--accent); color: var(--accent); background: rgba(59,130,246,0.1); }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -1102,18 +1146,6 @@ ul { list-style: none; }
 .btn-cert-hackathon:hover {
   background: rgba(239,68,68,0.2) !important;
   border-color: #EF4444 !important;
-  transform: translateY(-2px);
-}
-.btn-cert-download {
-  flex: 1;
-  background: rgba(249,115,22,0.08) !important;
-  border-color: rgba(249,115,22,0.25) !important;
-  color: #FB923C !important;
-  justify-content: center;
-}
-.btn-cert-download:hover {
-  background: rgba(249,115,22,0.18) !important;
-  border-color: #F97316 !important;
   transform: translateY(-2px);
 }
 
