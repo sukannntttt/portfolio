@@ -143,6 +143,7 @@
     const email = document.getElementById("formEmail").value.trim();
     const subject = document.getElementById("formSubject").value.trim();
     const message = document.getElementById("formMessage").value.trim();
+    const consentEmail = document.getElementById("consentEmail").checked;
 
     // Client-side validation
     if (!name || !email || !message) {
@@ -151,6 +152,12 @@
 
     if (!isValidEmail(email)) {
       alert("Please enter a valid email address.");
+      return;
+    }
+
+    // Check email consent (required)
+    if (!consentEmail) {
+      alert("Please consent to having your email stored to respond to your inquiry.");
       return;
     }
 
@@ -308,6 +315,117 @@ function applyGrayscaleCanvas(imgEl) {
   // CSS grayscale is already applied via style.css; this is a fallback
   imgEl.style.filter = "grayscale(100%) contrast(1.05) brightness(0.9)";
 }
+
+// ─── Cookie Consent ──────────────────────────────────────────────
+(function initCookieConsent() {
+  const banner = document.getElementById('cookieBanner');
+  const modal = document.getElementById('cookieModal');
+  const acceptBtn = document.getElementById('cookieAccept');
+  const rejectBtn = document.getElementById('cookieReject');
+  const customizeBtn = document.getElementById('cookieCustomize');
+  const modalClose = document.getElementById('cookieModalClose');
+  const saveBtn = document.getElementById('cookieSave');
+  const analyticsCheckbox = document.getElementById('analyticsCookies');
+  const marketingCheckbox = document.getElementById('marketingCookies');
+
+  if (!banner) return;
+
+  // Check if consent already given
+  const consent = localStorage.getItem('cookieConsent');
+  if (consent) {
+    applyConsent(JSON.parse(consent));
+    return;
+  }
+
+  // Show banner after a short delay
+  setTimeout(() => {
+    banner.style.display = 'block';
+  }, 2000);
+
+  // Accept all
+  acceptBtn?.addEventListener('click', () => {
+    const consentData = { essential: true, analytics: true, marketing: true, timestamp: Date.now() };
+    saveConsent(consentData);
+  });
+
+  // Reject all (only essential)
+  rejectBtn?.addEventListener('click', () => {
+    const consentData = { essential: true, analytics: false, marketing: false, timestamp: Date.now() };
+    saveConsent(consentData);
+  });
+
+  // Customize
+  customizeBtn?.addEventListener('click', () => {
+    banner.style.display = 'none';
+    modal.style.display = 'flex';
+  });
+
+  // Modal close
+  modalClose?.addEventListener('click', () => {
+    modal.style.display = 'none';
+    banner.style.display = 'block';
+  });
+
+  // Save preferences
+  saveBtn?.addEventListener('click', () => {
+    const consentData = {
+      essential: true,
+      analytics: analyticsCheckbox?.checked || false,
+      marketing: marketingCheckbox?.checked || false,
+      timestamp: Date.now()
+    };
+    saveConsent(consentData);
+    modal.style.display = 'none';
+  });
+
+  // Click outside modal to close
+  modal?.addEventListener('click', e => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      banner.style.display = 'block';
+    }
+  });
+
+  function saveConsent(data) {
+    localStorage.setItem('cookieConsent', JSON.stringify(data));
+    applyConsent(data);
+    banner.style.display = 'none';
+  }
+
+  function applyConsent(data) {
+    // Apply analytics cookies consent
+    if (data.analytics) {
+      enableAnalytics();
+    } else {
+      disableAnalytics();
+    }
+
+    // Apply marketing cookies consent
+    if (data.marketing) {
+      enableMarketing();
+    } else {
+      disableMarketing();
+    }
+  }
+
+  function enableAnalytics() {
+    // Placeholder for analytics initialization (e.g., Google Analytics)
+    console.log('Analytics cookies enabled');
+  }
+
+  function disableAnalytics() {
+    console.log('Analytics cookies disabled');
+  }
+
+  function enableMarketing() {
+    // Placeholder for marketing cookies
+    console.log('Marketing cookies enabled');
+  }
+
+  function disableMarketing() {
+    console.log('Marketing cookies disabled');
+  }
+})();
 
 
 // ─── Counter animation for hero stats ─────────────────────────

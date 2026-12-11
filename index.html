@@ -1008,6 +1008,21 @@
               <textarea id="formMessage" name="message" class="form-input form-textarea"
                 placeholder="Write your message here..." rows="5" required maxlength="2000"></textarea>
             </div>
+
+            <!-- Consent Checkboxes -->
+            <div class="form-group form-consent">
+              <label class="consent-label">
+                <input type="checkbox" id="consentEmail" name="consent_email" value="yes" required />
+                <span class="consent-text">I consent to having my email stored and used to respond to my inquiry.</span>
+              </label>
+            </div>
+            <div class="form-group form-consent">
+              <label class="consent-label">
+                <input type="checkbox" id="consentAnalytics" name="consent_analytics" value="yes" />
+                <span class="consent-text">I agree to receive occasional updates about portfolio projects and analytics insights.</span>
+              </label>
+            </div>
+
             <button type="submit" class="btn btn-primary btn-full" id="submitFormBtn">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" />
@@ -1063,6 +1078,57 @@
 
   
   
+
+  <!-- Cookie Consent Banner -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent" style="display: none;">
+    <div class="cookie-content">
+      <p class="cookie-text">We use cookies to improve your experience. <a href="/privacy.html">Privacy Policy</a></p>
+      <div class="cookie-buttons">
+        <button class="btn btn-secondary cookie-btn" id="cookieReject">Reject All</button>
+        <button class="btn btn-primary cookie-btn" id="cookieAccept">Accept All</button>
+        <button class="btn btn-outline cookie-btn" id="cookieCustomize">Customize</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Customize Modal -->
+  <div class="cookie-modal" id="cookieModal" role="dialog" aria-label="Cookie preferences" style="display: none;">
+    <div class="cookie-modal-content">
+      <div class="cookie-modal-header">
+        <h3>Cookie Preferences</h3>
+        <button class="cookie-modal-close" id="cookieModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="cookie-modal-body">
+        <div class="cookie-category">
+          <h4>Essential Cookies <span class="cookie-badge required">Required</span></h4>
+          <p>Required for the website to function properly. Cannot be switched off.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" checked disabled />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Analytics Cookies</h4>
+          <p>Help us understand how visitors interact with the website.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="analyticsCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+        <div class="cookie-category">
+          <h4>Marketing Cookies</h4>
+          <p>Used to deliver personalized advertisements.</p>
+          <label class="cookie-toggle">
+            <input type="checkbox" id="marketingCookies" />
+            <span class="cookie-slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="cookie-modal-footer">
+        <button class="btn btn-secondary" id="cookieSave">Save Preferences</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ========== SCROLL TO TOP ========== -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
