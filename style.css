@@ -144,6 +144,7 @@ ul { list-style: none; }
   transition: var(--transition);
   border: none;
   letter-spacing: 0.3px;
+  position: relative;
 }
 .btn::after {
   content: '';
@@ -152,6 +153,7 @@ ul { list-style: none; }
   background: rgba(255,255,255,0.1);
   opacity: 0;
   transition: var(--transition);
+  pointer-events: none;
 }
 .btn:hover::after { opacity: 1; }
 
