@@ -1,7 +1,22 @@
 // netlify/functions/chat.js
-// Security hardened: dual-layer rate limiting, strict input validation, error handling, prompt injection protection
+// Security hardened: input validation, error handling, layered abuse protections
 // Environment variables required: OPENROUTER_API_KEY
 // Optional: RATE_LIMIT_WINDOW_MS, RATE_LIMIT_MAX_REQS, SESSION_RATE_LIMIT_MAX, MAX_MESSAGE_LENGTH
+//
+// RATE LIMITING — ACCURATE DESCRIPTION:
+// Both the IP-based and session-based counters below are IN-MEMORY MAPS that are
+// INSTANCE-LOCAL to each Netlify Function container. They are BEST-EFFORT only:
+//   - they reset on every deploy / cold start
+//   - they do not persist across concurrently running function instances
+//   - the session ID arrives from the client and can be cleared or rotated
+// They are NOT reliable distributed rate limiting. For stronger guarantees an
+// external shared store (e.g. Redis/Upstash) would be required.
+//
+// PROMPT INJECTION — ACCURATE DESCRIPTION:
+// HTML escaping below is for XSS-safety in any downstream rendering; it is NOT
+// prompt-injection prevention. Layered measures are: strict input length limit,
+// system prompt separated from user content as distinct messages, suspicious
+// pattern logging, and capped generation. No claim of complete prevention.
 
 const CONFIG = {
   // IP-based rate limiting (configurable via env vars)

@@ -1281,32 +1281,21 @@ ul { list-style: none; }
   .resume-grid { grid-template-columns: 1fr; }
 }
 
-/* ──────────────────── CHATBOT PRIVACY NOTICE ──────────────────── */
-.chat-privacy-notice {
-  display: none;
-  position: fixed;
-  bottom: 150px;
-  left: 28px;
-  max-width: 320px;
-  padding: 14px 16px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  z-index: 901;
-  box-shadow: var(--shadow-lg);
+/* ──────────────────── CHATBOT PRIVACY NOTE (persistent, in panel) ──────────────────── */
+.chat-privacy-note {
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  flex-shrink: 0;
 }
-.chat-privacy-notice.visible { display: block; }
+.chat-privacy-note a { color: var(--accent); }
 
 @media (max-width: 480px) {
-  .chat-privacy-notice {
-    left: 12px;
-    right: 12px;
-    max-width: none;
-    bottom: 140px;
-  }
+  .chat-privacy-note { font-size: 0.66rem; padding: 7px 10px; }
 }
 
 /* Animations (minimal) */

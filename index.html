@@ -1022,7 +1022,7 @@
             <div class="form-group form-consent">
               <label class="consent-label">
                 <input type="checkbox" id="consentEmail" name="consent_email" value="yes" required />
-                <span class="consent-text">I consent to having my email stored and used to respond to my inquiry.</span>
+                <span class="consent-text">I consent to having my email stored and used to respond to my inquiry. <a href="privacy.html" style="color: var(--accent);">Privacy Policy</a></span>
               </label>
             </div>
             <div class="form-group form-consent">
@@ -1075,6 +1075,7 @@
         </div>
       </div>
       <div class="footer-divider"></div>
+        <p class="footer-sub" style="font-size: 0.65rem; margin-top: 8px;">Tool icons by <a href="https://icons8.com" target="_blank" rel="noopener" style="color: var(--accent);">Icons8</a></p>
       <div class="footer-bottom">
         <p>© 2025 <span class="accent">Sukant Rai</span>. All rights reserved.</p>
         <p class="footer-sub">
@@ -1085,7 +1086,7 @@
         </p>
         <p class="footer-sub" style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
           <strong>Sukant Rai</strong> (Individual Proprietor)<br>
-          [Your Full Address, City, State, PIN, India]<br>
+          Delhi, India<br>
           Email: <a href="mailto:sukantrai826@gmail.com" style="color: var(--accent);">sukantrai826@gmail.com</a> &nbsp;|&nbsp;
           Phone: <a href="tel:+917011860241" style="color: var(--accent);">+91 70118 60241</a>
         </p>
@@ -1326,10 +1327,6 @@
     </svg>
   </button>
 
-  <p class="chat-privacy-notice" id="chatPrivacyNotice">
-    Messages are sent through our Netlify backend to OpenRouter for AI processing by the selected model (meta-llama-3.1-8b-instruct). We do not store conversations in our application. OpenRouter and the model provider may process and retain data per their own policies. Do not share passwords, financial details, or sensitive personal information.
-  </p>
-
   <div class="chat-container" id="chatContainer">
     <div class="chat-header">
       <div class="chat-title">AI Assistant</div>
@@ -1352,6 +1349,7 @@
         </svg>
       </button>
     </div>
+    <p class="chat-privacy-note">Messages go via this site's backend to OpenRouter and are processed by an AI model. This site does not store conversations, but providers may retain data under their own policies. Don't share sensitive info. <a href="privacy.html">Privacy Policy</a></p>
   </div>
   <!-- ========== END CHATBOT ========== -->
 

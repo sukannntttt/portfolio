@@ -49,6 +49,7 @@
 (function initHamburger() {
   const btn = document.getElementById("hamburger");
   const menu = document.getElementById("navLinks");
+  if (!btn || !menu) return;
   btn.addEventListener("click", () => {
     menu.classList.toggle("open");
     btn.querySelectorAll("span").forEach((s, i) => {
@@ -70,6 +71,7 @@
 // ─── AOS (Animate on Scroll) ──────────────────────────────────
 (function initAOS() {
   const els = document.querySelectorAll("[data-aos]");
+  if (!els.length) return;
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -102,6 +104,7 @@
 // ─── Back to Top ──────────────────────────────────────────────
 (function initBackToTop() {
   const btn = document.getElementById("backToTop");
+  if (!btn) return;
   window.addEventListener("scroll", () => {
     btn.classList.toggle("visible", window.scrollY > 400);
   }, { passive: true });
@@ -114,6 +117,7 @@
   const success = document.getElementById("formSuccess");
   const submitBtn = document.getElementById("submitFormBtn");
   const csrfToken = document.getElementById("csrfToken");
+  if (!form || !success || !submitBtn || !csrfToken) return;
 
   // Generate a simple CSRF token (in production, use a server-side token)
   function generateToken() {
@@ -215,6 +219,7 @@
 // ─── Particle Canvas ──────────────────────────────────────────
 (function initParticles() {
   const container = document.getElementById("particles");
+  if (!container) return;
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   container.appendChild(canvas);
@@ -279,7 +284,9 @@
 // ─── Smooth scroll for all anchors ────────────────────────────
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener("click", e => {
-    const target = document.querySelector(a.getAttribute("href"));
+    const href = a.getAttribute("href");
+    if (!href || href === "#") return; // bare "#" links are handled by their own JS
+    const target = document.querySelector(href);
     if (target) {
       e.preventDefault();
       const offset = 80;
@@ -307,9 +314,12 @@ window.addEventListener("load", () => {
   if (!img || !img.complete) return;
   applyGrayscaleCanvas(img);
 });
-document.getElementById("profilePhoto").addEventListener("load", function () {
-  applyGrayscaleCanvas(this);
-});
+const profilePhoto = document.getElementById("profilePhoto");
+if (profilePhoto) {
+  profilePhoto.addEventListener("load", function () {
+    applyGrayscaleCanvas(this);
+  });
+}
 
 function applyGrayscaleCanvas(imgEl) {
   // CSS grayscale is already applied via style.css; this is a fallback
@@ -481,13 +491,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const messagesEl = document.getElementById('chatMessages');
   const input = document.getElementById('chatInput');
   const sendBtn = document.getElementById('chatSend');
-  const privacyNotice = document.getElementById('chatPrivacyNotice');
 
   if (!btn || !container) return;
 
   let isOpen = false;
   let isLoading = false;
   let history = [];
+
+  // Per-browser session id for backend session rate limiting (clearable by user = documented bypass)
+  let sessionId = sessionStorage.getItem('chatSessionId');
+  if (!sessionId) {
+    sessionId = (crypto.randomUUID ? crypto.randomUUID() : 'sess-' + Date.now() + '-' + Math.random().toString(36).slice(2));
+    sessionStorage.setItem('chatSessionId', sessionId);
+  }
 
   function getTime() {
     return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -541,7 +557,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function openChat() {
     isOpen = true;
     container.classList.add('open');
-    privacyNotice?.classList.remove('visible');
     setTimeout(() => input.focus(), 300);
   }
 
@@ -566,7 +581,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await fetch('/.netlify/functions/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-session-id': sessionId },
         body: JSON.stringify({ message: text })
       });
 
@@ -590,19 +605,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  btn.addEventListener('click', () => {
-    if (isOpen) {
-      closeChat();
-    } else {
-      // Show privacy notice on first open
-      if (privacyNotice && !sessionStorage.getItem('chatNoticeSeen')) {
-        privacyNotice.classList.add('visible');
-        sessionStorage.setItem('chatNoticeSeen', '1');
-        setTimeout(() => privacyNotice.classList.remove('visible'), 12000);
-      }
-      openChat();
-    }
-  });
+  btn.addEventListener('click', () => isOpen ? closeChat() : openChat());
   closeBtn.addEventListener('click', closeChat);
   sendBtn.addEventListener('click', sendMessage);
   input.addEventListener('keydown', e => {
