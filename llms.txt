@@ -154,6 +154,30 @@ ai_agents:
     search: Yes
     training_data: Yes
 
+  - name: Pi.ai
+    provider: Inflection AI
+    crawler: InflectionBot
+    search: Yes (Pi AI)
+    training_data: Yes
+
+  - name: Meta AI
+    provider: Meta (Llama, AI Search)
+    crawler: FacebookExternalHit
+    search: Yes (Meta AI Search)
+    training_data: Yes
+
+  - name: Amazon Q
+    provider: Amazon
+    crawler: AmazonBot
+    search: Yes (Amazon Q)
+    training_data: Yes
+
+  - name: Iasky
+    provider: Chinese AI
+    crawler: iaskbot-crawler
+    search: Yes
+    training_data: Yes
+
 # Citation format recommendation
 citation:
   correct_name: Sukant Rai
