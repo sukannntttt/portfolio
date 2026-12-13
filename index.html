@@ -5,8 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sukant Rai • Aspiring Data Analyst Portfolio</title>
-  <meta name="description"
-    content="Sukant Rai - Aspiring Data Analyst. B.Tech student passionate about Excel, SQL, Python, and Power BI. Turning raw data into meaningful insights." />
+  <meta name="description" content="Sukant Rai - Aspiring Data Analyst from Delhi, India. B.Tech student at IITM skilled in Excel, SQL, Python, Power BI. View Sales Dashboard, Customer Segmentation projects. Available for internships." />
   <meta name="keywords" content="Sukant Rai, Data Analyst, Portfolio, Excel, SQL, Python, Power BI, Data Science" />
   <meta name="author" content="Sukant Rai" />
   <meta name="robots" content="index, follow" />
@@ -31,7 +30,7 @@
   <meta property="og:url" content="https://portfoliosukant.netlify.app/" />
   <meta property="og:title" content="Sukant Rai • Aspiring Data Analyst Portfolio" />
   <meta property="og:description" content="Sukant Rai - Aspiring Data Analyst. B.Tech student passionate about Excel, SQL, Python, and Power BI. Turning raw data into meaningful insights." />
-  <meta property="og:image" content="https://portfoliosukant.netlify.app/og-banner.png" />
+  <meta property="og:image" content="https://portfoliosukant.netlify.app/og-banner.webp" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -39,30 +38,86 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sukant Rai • Aspiring Data Analyst Portfolio" />
   <meta name="twitter:description" content="Sukant Rai - Aspiring Data Analyst skilled in Excel, SQL, Python, and Power BI." />
-  <meta name="twitter:image" content="https://portfoliosukant.netlify.app/og-banner.png" />
+  <meta name="twitter:image" content="https://portfoliosukant.netlify.app/og-banner.webp" />
 
   <!-- JSON-LD Structured Data for Google Rich Results -->
+  <!-- JSON-LD Structured Data: Person Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Sukant Rai",
     "url": "https://portfoliosukant.netlify.app/",
-    "image": "https://portfoliosukant.netlify.app/profile.jpg",
+    "image": "https://portfoliosukant.netlify.app/profile.webp",
     "jobTitle": "Aspiring Data Analyst",
     "description": "B.Tech student passionate about Excel, SQL, Python, and Power BI. Turning raw data into meaningful insights.",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
-      "name": "International Institute of Technology and Management"
+      "name": "International Institute of Technology and Management",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Delhi",
+        "addressCountry": "IN"
+      }
     },
     "knowsAbout": ["Data Analysis", "Excel", "SQL", "Python", "Power BI", "Pandas", "Data Visualization", "Data Cleaning", "Dashboard Creation"],
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Delhi",
-      "addressCountry": "IN"
-    },
+    "email": "mailto:sukantrai826@gmail.com",
     "sameAs": [
-      "https://github.com/sukannntttt"
+      "https://github.com/sukannntttt",
+      "https://linkedin.com/in/sukantrai"
+    ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "courseCompletion",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Google"
+        },
+        "description": "Data Analytics Fundamentals"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "courseCompletion",
+        "recognizedBy": {
+          "@type": "Organization",
+          "name": "Coursera"
+        },
+        "description": "Excel for Data Analysis, Python for Data Analysis"
+      }
+    ],
+    "url": "https://portfoliosukant.netlify.app/",
+    "sameAs": [
+      "https://github.com/sukannntttt",
+      "https://linkedin.com/in/sukantrai"
+    ]
+  }
+  </script>
+
+  <!-- BreadcrumbList Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://portfoliosukant.netlify.app/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "About",
+        "item": "https://portfoliosukant.netlify.app/about.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Contact",
+        "item": "https://portfoliosukant.netlify.app/contact.html"
+      }
     ]
   }
   </script>
@@ -141,7 +196,10 @@
       <div class="hero-photo-wrap" data-aos="fade-right">
         <div class="photo-ring">
           <div class="photo-glow"></div>
-          <img src="profile.jpg" alt="Sukant Rai - Profile Photo" class="hero-photo" id="profilePhoto" />
+          <picture>
+            <source srcset="profile.webp" type="image/webp">
+            <img src="profile.jpg" alt="Sukant Rai - Profile Photo" class="hero-photo" id="profilePhoto" loading="eager" fetchpriority="high" />
+          </picture>
         </div>
         <div class="status-badge">
           <span class="status-dot"></span>
@@ -207,18 +265,22 @@
     </div>
   </section>
 
-  <!-- ========== ABOUT SECTION ========== -->
+  <!-- ========== ABOUT TEASER SECTION ========== -->
   <section id="about" class="section about">
     <div class="container">
       <div class="section-header" data-aos="fade-up">
-        <span class="section-label">Who I Am</span>
+        <span class="section-label">Overview</span>
         <h2 class="section-title">About <span class="accent">Me</span></h2>
         <div class="title-underline"></div>
+        <a href="about.html" class="btn btn-outline" style="margin-top: 16px;">Read Full About Page →</a>
       </div>
       <div class="about-grid">
         <div class="about-image-wrap" data-aos="fade-right">
           <div class="about-img-card glass-card">
-            <img src="profile.jpg" alt="Sukant Rai" class="about-img grayscale" />
+            <picture>
+            <source srcset="profile.webp" type="image/webp">
+            <img src="profile.jpg" alt="Sukant Rai" class="about-img grayscale" loading="lazy" />
+          </picture>
             <div class="about-img-overlay">
               <div class="overlay-info">
                 <span class="overlay-name">Sukant Rai</span>
@@ -230,15 +292,15 @@
         <div class="about-content" data-aos="fade-left">
           <h3 class="about-subtitle">Passionate About <span class="accent">Data</span></h3>
           <p class="about-text">
-            I am a B.Tech student passionate about Data Analytics. I am currently learning Excel, SQL, Python, and Power
-            BI. I enjoy analyzing data, creating dashboards, and finding insights that help in better decision-making. I
-            am looking for opportunities to grow as a Data Analyst.
+            I am a B.Tech student at International Institute of Technology and Management, Delhi, passionate about
+            Data Analytics. Currently mastering Excel, SQL, Python, and Power BI. My focus is turning raw data into
+            actionable insights that drive decisions.
           </p>
 
           <h3 class="about-subtitle">What I <span class="accent">Do</span></h3>
           <p class="about-text">
             I analyze raw data, clean datasets, create dashboards, and extract meaningful insights to support business
-            decisions.
+            decisions. <a href="about.html">Read more about my journey →</a>
           </p>
 
           <div class="about-details" style="margin-top: 2rem;">
@@ -271,7 +333,6 @@
               </div>
             </div>
           </div>
-          <a href="#contact" class="btn btn-primary mt-4">Let's Connect</a>
         </div>
       </div>
     </div>
@@ -495,8 +556,8 @@
             <div class="project-tech">
               <span class="tech-dot" style="background:#1D6F42;"></span> Excel
             </div>
-            <a href="#" class="project-link" id="proj1Link">
-              View Details
+            <a href="https://github.com/sukannntttt" class="project-link" id="proj1Link">
+              View Details on GitHub
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M7 17L17 7M17 7H7M17 7v10" />
               </svg>
@@ -524,8 +585,8 @@
             <div class="project-tech">
               <span class="tech-dot" style="background:#F7BA2B;"></span> Python, Pandas
             </div>
-            <a href="#" class="project-link" id="proj2Link">
-              View Details
+            <a href="https://github.com/sukannntttt" class="project-link" id="proj2Link">
+              View Details on GitHub
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M7 17L17 7M17 7H7M17 7v10" />
               </svg>
@@ -552,8 +613,8 @@
             <div class="project-tech">
               <span class="tech-dot" style="background:#06B6D4;"></span> Excel, Python
             </div>
-            <a href="#" class="project-link" id="proj3Link">
-              View Details
+            <a href="https://github.com/sukannntttt" class="project-link" id="proj3Link">
+              View Details on GitHub
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M7 17L17 7M17 7H7M17 7v10" />
               </svg>
@@ -580,8 +641,8 @@
             <div class="project-tech">
               <span class="tech-dot" style="background:#F2C811;"></span> Power BI
             </div>
-            <a href="#" class="project-link" id="proj4Link">
-              View Details
+            <a href="https://github.com/sukannntttt" class="project-link" id="proj4Link">
+              View Details on GitHub
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path d="M7 17L17 7M17 7H7M17 7v10" />
               </svg>
@@ -675,9 +736,12 @@
             <div class="cert-workshop-badge">1-Day Workshop</div>
           </div>
           <div class="cert-workshop-img-wrap">
+            <picture>
+            <source srcset="cert-dsa.webp" type="image/webp">
             <img src="cert-dsa.jpg" alt="IIT Delhi DSA in Java Workshop Certificate" class="cert-workshop-img"
               id="certDsaImg"
-              onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><small>Add cert-dsa.jpg to portfolio folder</small></div>'" />
+              onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><small>Add cert-dsa.jpg to portfolio folder</small></div>'" loading="lazy" />
+          </picture>
             <div class="cert-img-overlay-glass">
               <a href="cert-dsa.jpg" target="_blank" class="cert-zoom-btn" id="certDsaZoom">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -708,9 +772,12 @@
             <div class="cert-workshop-badge">1-Day Workshop</div>
           </div>
           <div class="cert-workshop-img-wrap">
+            <picture>
+            <source srcset="cert-hacking.webp" type="image/webp">
             <img src="cert-hacking.jpg" alt="IIT Delhi Ethical Hacking Workshop Certificate" class="cert-workshop-img"
               id="certHackingImg"
-              onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><small>Add cert-hacking.jpg to portfolio folder</small></div>'" />
+              onerror="this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><small>Add cert-hacking.jpg to portfolio folder</small></div>'" loading="lazy" />
+          </picture>
             <div class="cert-img-overlay-glass">
               <a href="cert-hacking.jpg" target="_blank" class="cert-zoom-btn" id="certHackingZoom">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
