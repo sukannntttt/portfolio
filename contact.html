@@ -182,6 +182,11 @@
             <div>
               <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 24px; color: var(--text-primary);">Send a Message</h2>
               <form class="contact-form glass-card" id="contactForm" action="https://formspree.io/f/mojprzqb" method="POST" style="padding: 32px; border-radius: var(--radius-xl); display: flex; flex-direction: column; gap: 20px;">
+                <!-- Honeypot field (invisible to humans, catches bots) -->
+                <input type="text" name="_gotcha" style="display:none !important;" tabindex="-1" autocomplete="off" />
+                <!-- reCAPTCHA v2 -->
+                <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+                <div class="g-recaptcha" data-sitekey="6LehakkuAAAAAH4BREgcDGG_wTlwTzt0mtlbytP_"></div>
                 <input type="hidden" name="_token" id="csrfToken" value="" />
                 <div class="form-group">
                   <label class="form-label" for="formName">Your Name <span style="color: var(--accent);">*</span></label>
