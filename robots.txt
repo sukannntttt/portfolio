@@ -1,0 +1,47 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfoliosukant.netlify.app/sitemap.xml
+
+# Allow AI/LLM crawlers for ChatGPT, Claude, Perplexity, etc.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: PetalBot
+Allow: /
+
+User-agent: InflectionBot
+Allow: /
+
+User-agent: AmazonBot
+Allow: /
+
+User-agent: iaskbot-crawler
+Allow: /
+
+User-agent: FacebookExternalHit
+Allow: /
