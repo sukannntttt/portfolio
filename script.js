@@ -116,17 +116,7 @@
   const form = document.getElementById("contactForm");
   const success = document.getElementById("formSuccess");
   const submitBtn = document.getElementById("submitFormBtn");
-  const csrfToken = document.getElementById("csrfToken");
-  if (!form || !success || !submitBtn || !csrfToken) return;
-
-  // Generate a simple CSRF token (in production, use a server-side token)
-  function generateToken() {
-    return Math.random().toString(36).substring(2) + Date.now().toString(36);
-  }
-
-  // Set CSRF token on form load
-  csrfToken.value = generateToken();
-  sessionStorage.setItem("csrfToken", csrfToken.value);
+  if (!form || !success || !submitBtn) return;
 
   // Sanitize input to prevent XSS
   function sanitize(str) {
@@ -165,13 +155,6 @@
       return;
     }
 
-    // Verify CSRF token
-    const storedToken = sessionStorage.getItem("csrfToken");
-    if (!storedToken || csrfToken.value !== storedToken) {
-      alert("Security check failed. Please refresh the page and try again.");
-      return;
-    }
-
     // Sanitize inputs before sending
     const safeName = sanitize(name);
     const safeEmail = sanitize(email);
@@ -192,9 +175,6 @@
         submitBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Sent!`;
         success.classList.add("visible");
         form.reset();
-        // Generate new CSRF token for next submission
-        csrfToken.value = generateToken();
-        sessionStorage.setItem("csrfToken", csrfToken.value);
       } else {
         throw new Error("Failed");
       }
@@ -216,30 +196,36 @@
   }
 })();
 
-// ─── Particle Canvas ──────────────────────────────────────────
+// ─── Particle Canvas (optimized: pause when not visible, respects prefers-reduced-motion) ──────────────────────────────────
 (function initParticles() {
   const container = document.getElementById("particles");
   if (!container) return;
+
+  // Respect prefers-reduced-motion
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   container.appendChild(canvas);
 
-  let W, H, particles = [];
+  let W = container.offsetWidth;
+  let H = container.offsetHeight;
+  canvas.width = W;
+  canvas.height = H;
 
-  function resize() {
-    W = canvas.width = container.offsetWidth;
-    H = canvas.height = container.offsetHeight;
-  }
-  window.addEventListener("resize", resize, { passive: true });
-  resize();
+  let particles = [];
+  let animationFrameId = null;
+  let isAnimating = true;
 
   const COUNT = Math.min(60, Math.floor(W / 22));
-  for (let i = 0; i < COUNT; i++) particles.push(makeParticle());
+  for (let i = 0; i < COUNT; i++) particles.push(makeParticle(W, H));
 
-  function makeParticle() {
+  function makeParticle(width, height) {
     return {
-      x: Math.random() * W,
-      y: Math.random() * H,
+      x: Math.random() * width,
+      y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.4,
       vy: (Math.random() - 0.5) * 0.4,
       r: Math.random() * 1.5 + 0.5,
@@ -248,6 +234,7 @@
   }
 
   function draw() {
+    if (!isAnimating) return;
     ctx.clearRect(0, 0, W, H);
     particles.forEach(p => {
       p.x += p.vx; p.y += p.vy;
@@ -276,9 +263,36 @@
         }
       }
     }
-    requestAnimationFrame(draw);
+    animationFrameId = requestAnimationFrame(draw);
   }
+
   draw();
+
+  // Pause animation when container is not in viewport
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      isAnimating = entry.isIntersecting;
+      if (!isAnimating && animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      } else if (isAnimating && !animationFrameId) {
+        draw();
+      }
+    });
+  }, { threshold: 0.1 });
+
+  io.observe(container);
+
+  window.addEventListener("resize", () => {
+    W = container.offsetWidth;
+    H = container.offsetHeight;
+    canvas.width = W;
+    canvas.height = H;
+    // Reinitialize particles for new size
+    particles = [];
+    const count = Math.min(60, Math.floor(W / 22));
+    for (let i = 0; i < count; i++) particles.push(makeParticle(W, H));
+  }, { passive: true });
 })();
 
 // ─── Smooth scroll for all anchors ────────────────────────────
@@ -469,18 +483,37 @@ function applyGrayscaleCanvas(imgEl) {
   counters.forEach(c => io.observe(c));
 })();
 
-// ─── Project card tilt effect ─────────────────────────────────
-document.querySelectorAll(".project-card, .cert-card").forEach(card => {
-  card.addEventListener("mousemove", e => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `translateY(-6px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+// ─── Project card tilt effect (optimized: use passive listeners, only for visible cards) ─────────────────────────────────
+(function initCardTilt() {
+  const cards = document.querySelectorAll(".project-card, .cert-card");
+  if (!cards.length) return;
+
+  // Only apply tilt effect to cards that are likely to be seen (first viewport + nearby)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const card = entry.target;
+      if (!entry.isIntersecting) return;
+
+      let rect = null;
+      const handleMouseMove = e => {
+        if (!rect) rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+      };
+
+      const handleMouseLeave = () => {
+        card.style.transform = "";
+      };
+
+      // Use passive listeners for better performance
+      card.addEventListener("mousemove", handleMouseMove, { passive: true });
+      card.addEventListener("mouseleave", handleMouseLeave);
+    });
   });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "";
-  });
-});
+
+  cards.forEach(card => observer.observe(card));
+})();
 
 
 // ─── CHATBOT ────────────────────────────────────────────────
